@@ -1,0 +1,41 @@
+# API credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Editor settings
+.vscode/
+.idea/
+
+# Incomplete benchmark runs
+*.partial
+*.tmp
+
+# Model weights and training checkpoints
+checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.gguf
+
+# Temporary backups
+backups/
+
+# API model catalog
+available_models.json

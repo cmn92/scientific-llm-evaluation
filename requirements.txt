@@ -1,0 +1,7 @@
+# Direct dependencies recorded in the experiment environment (Python 3.11.15).
+ollama==0.6.5
+Pint==0.25.3
+requests==2.34.2
+python-dotenv==1.2.4
+matplotlib==3.11.2
+numpy==2.4.6
