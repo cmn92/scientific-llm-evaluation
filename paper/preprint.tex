@@ -1,0 +1,50 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.88in,top=0.82in,bottom=0.78in]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,graphicx,booktabs,longtable,array,calc,caption,amsmath,enumitem,fancyhdr,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,pdftitle={Beyond Exact Match: Scientific Reward Verification, Reward Sparsity and Generalization in Large Language Models},pdfauthor={Christine Nyaga}}
+\usepackage{float,algorithm,algpseudocode}
+\raggedbottom
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2.5pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\captionsetup{font=small,labelfont=bf,justification=centering}
+\AtBeginEnvironment{longtable}{\small}
+\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{10pt plus 3pt minus 3pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Beyond Exact Match}
+\fancyhead[R]{\small Research preprint \textbullet\ December 2026}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\providecommand{\real}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\usepackage{fancyvrb}
+\newenvironment{Shaded}{}{}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\small}
+\newcommand{\ExtensionTok}[1]{#1}\newcommand{\NormalTok}[1]{#1}\newcommand{\BuiltInTok}[1]{#1}\newcommand{\FunctionTok}[1]{#1}\newcommand{\StringTok}[1]{#1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\scshape Independent Research Preprint \quad\textbullet\quad Version 3.0}\par
+\vspace{12pt}
+\rule{\linewidth}{1.1pt}\par\vspace{12pt}
+{\LARGE\bfseries Beyond Exact Match: Scientific Reward Verification, Reward Sparsity and Generalization in Large Language Models\par}
+\vspace{12pt}\rule{\linewidth}{0.5pt}\par
+\vspace{12pt}{\large\bfseries Christine Nyaga}\par
+\vspace{3pt}{\small PhD Candidate, Cornell University \quad | \quad Ithaca, NY, USA}\par
+\vspace{3pt}{\small Independent research project \quad | \quad December 2026}\par
+\vspace{5pt}{\footnotesize\itshape The work is an independent project; the findings and conclusions are the author's and do not represent an official position of Cornell University.}\par
+\end{center}
+\vspace{7pt}
+\begin{abstract}\noindent
+Scientific final-answer evaluation requires distinguishing equivalent numerical quantities from superficially similar but scientifically incompatible answers. This study develops a deterministic unit-aware verifier and investigates its use in reinforcement learning with verifiable rewards. Four language models produced 1,600 formal responses across two synthetic scientific benchmarks. In a partially blinded, LLM-assisted audit of 100 development responses, scientific verification achieved 100\% agreement with reference annotations, compared with 27\% for exact matching and 34\% for bare-number matching. Adversarial testing exposed a completion-boundary vulnerability; a strict reward wrapper passed 2,000 targeted regression cases. Subsequent experiments with Gemma 3 1B IT examined sparse group-relative rewards. In a matched, single-seed GRPO comparison, binary and graded reward conditions each generated 800 completions over 200 recorded training steps, encountering identical question sequences. Graded rewards increased finite nonzero gradient steps from 31.5\% to 57.5\% and familiar-template validation accuracy from 41\% to 51\%. On the prespecified fresh test, however, accuracy increased only from 16\% to 19\% (question-level exact McNemar p = 0.375; template-level sign-flip p = 0.500). Validation differences no longer met the conventional 5\% significance threshold when accounting for templates. One nonfinite gradient occurred in the graded run, with finite final adapter and optimizer states. All 2,200 controlled-study training and evaluation scores were reproduced by the frozen verifier. These results indicate that denser outcome rewards can increase gradient availability without establishing reliable transfer to new scientific problem families.
+\end{abstract}
+\noindent\small\textbf{Keywords:} language model evaluation, scientific verification, reinforcement learning with verifiable rewards, GRPO, reward sparsity, generalization\par\normalsize\vspace{6pt}
+\input{body.tex}
+\end{document}

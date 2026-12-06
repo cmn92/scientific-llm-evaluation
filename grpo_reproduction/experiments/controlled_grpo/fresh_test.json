@@ -1,0 +1,1002 @@
+[
+    {
+        "id": "controlled_test_001",
+        "topic": "spring_potential_energy",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A spring has stiffness 292 N/m and is compressed by 0.35 m. Find its elastic potential energy in J. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 17.885,
+        "unit": "J",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_002",
+        "topic": "spring_potential_energy",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A spring has stiffness 130 N/m and is compressed by 0.16 m. Find its elastic potential energy in J. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 1.664,
+        "unit": "J",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_003",
+        "topic": "spring_potential_energy",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A spring has stiffness 249 N/m and is compressed by 0.38 m. Find its elastic potential energy in J. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 17.978,
+        "unit": "J",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_004",
+        "topic": "spring_potential_energy",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A spring has stiffness 311 N/m and is compressed by 0.13 m. Find its elastic potential energy in J. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 2.628,
+        "unit": "J",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_005",
+        "topic": "spring_potential_energy",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A spring has stiffness 187 N/m and is compressed by 0.25 m. Find its elastic potential energy in J. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 5.844,
+        "unit": "J",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_006",
+        "topic": "spring_potential_energy",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A spring has stiffness 311 N/m and is compressed by 0.3 m. Find its elastic potential energy in J. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 13.995,
+        "unit": "J",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_007",
+        "topic": "spring_potential_energy",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A spring has stiffness 279 N/m and is compressed by 0.3 m. Find its elastic potential energy in J. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 12.555,
+        "unit": "J",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_008",
+        "topic": "spring_potential_energy",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A spring has stiffness 295 N/m and is compressed by 0.39 m. Find its elastic potential energy in J. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 22.435,
+        "unit": "J",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_009",
+        "topic": "spring_potential_energy",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A spring has stiffness 155 N/m and is compressed by 0.21 m. Find its elastic potential energy in J. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 3.418,
+        "unit": "J",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_010",
+        "topic": "spring_potential_energy",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A spring has stiffness 55 N/m and is compressed by 0.37 m. Find its elastic potential energy in J. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 3.765,
+        "unit": "J",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_011",
+        "topic": "hydrostatic_pressure",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A liquid has density 851 kg/m^3. Find its gauge pressure at depth 7.3 m in Pa, using g=9.81 m/s^2. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 60942.663,
+        "unit": "Pa",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_012",
+        "topic": "hydrostatic_pressure",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A liquid has density 894 kg/m^3. Find its gauge pressure at depth 3.4 m in Pa, using g=9.81 m/s^2. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 29818.476,
+        "unit": "Pa",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_013",
+        "topic": "hydrostatic_pressure",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A liquid has density 816 kg/m^3. Find its gauge pressure at depth 8.3 m in Pa, using g=9.81 m/s^2. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 66441.168,
+        "unit": "Pa",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_014",
+        "topic": "hydrostatic_pressure",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A liquid has density 922 kg/m^3. Find its gauge pressure at depth 1.2 m in Pa, using g=9.81 m/s^2. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 10853.784,
+        "unit": "Pa",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_015",
+        "topic": "hydrostatic_pressure",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A liquid has density 1094 kg/m^3. Find its gauge pressure at depth 2.3 m in Pa, using g=9.81 m/s^2. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 24683.922,
+        "unit": "Pa",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_016",
+        "topic": "hydrostatic_pressure",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A liquid has density 1153 kg/m^3. Find its gauge pressure at depth 6 m in Pa, using g=9.81 m/s^2. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 67865.58,
+        "unit": "Pa",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_017",
+        "topic": "hydrostatic_pressure",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A liquid has density 945 kg/m^3. Find its gauge pressure at depth 4.2 m in Pa, using g=9.81 m/s^2. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 38935.89,
+        "unit": "Pa",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_018",
+        "topic": "hydrostatic_pressure",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A liquid has density 1082 kg/m^3. Find its gauge pressure at depth 8.2 m in Pa, using g=9.81 m/s^2. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 87038.244,
+        "unit": "Pa",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_019",
+        "topic": "hydrostatic_pressure",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A liquid has density 949 kg/m^3. Find its gauge pressure at depth 1.9 m in Pa, using g=9.81 m/s^2. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 17688.411,
+        "unit": "Pa",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_020",
+        "topic": "hydrostatic_pressure",
+        "category": "physics",
+        "difficulty": "intermediate",
+        "question": "A liquid has density 837 kg/m^3. Find its gauge pressure at depth 2.3 m in Pa, using g=9.81 m/s^2. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 18885.231,
+        "unit": "Pa",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_021",
+        "topic": "limiting_reactant_product",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "For the reaction 2A + B -> C, 10 mol of A reacts with 9 mol of B. Assuming complete reaction, find the maximum amount of C in mol. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 5.0,
+        "unit": "mol",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_022",
+        "topic": "limiting_reactant_product",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "For the reaction 2A + B -> C, 12 mol of A reacts with 15 mol of B. Assuming complete reaction, find the maximum amount of C in mol. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 6.0,
+        "unit": "mol",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_023",
+        "topic": "limiting_reactant_product",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "For the reaction 2A + B -> C, 18 mol of A reacts with 13 mol of B. Assuming complete reaction, find the maximum amount of C in mol. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 9.0,
+        "unit": "mol",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_024",
+        "topic": "limiting_reactant_product",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "For the reaction 2A + B -> C, 15 mol of A reacts with 12 mol of B. Assuming complete reaction, find the maximum amount of C in mol. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 7.5,
+        "unit": "mol",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_025",
+        "topic": "limiting_reactant_product",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "For the reaction 2A + B -> C, 28 mol of A reacts with 17 mol of B. Assuming complete reaction, find the maximum amount of C in mol. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 14.0,
+        "unit": "mol",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_026",
+        "topic": "limiting_reactant_product",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "For the reaction 2A + B -> C, 9 mol of A reacts with 4 mol of B. Assuming complete reaction, find the maximum amount of C in mol. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 4.0,
+        "unit": "mol",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_027",
+        "topic": "limiting_reactant_product",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "For the reaction 2A + B -> C, 18 mol of A reacts with 3 mol of B. Assuming complete reaction, find the maximum amount of C in mol. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 3.0,
+        "unit": "mol",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_028",
+        "topic": "limiting_reactant_product",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "For the reaction 2A + B -> C, 17 mol of A reacts with 4 mol of B. Assuming complete reaction, find the maximum amount of C in mol. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 4.0,
+        "unit": "mol",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_029",
+        "topic": "limiting_reactant_product",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "For the reaction 2A + B -> C, 22 mol of A reacts with 7 mol of B. Assuming complete reaction, find the maximum amount of C in mol. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 7.0,
+        "unit": "mol",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_030",
+        "topic": "limiting_reactant_product",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "For the reaction 2A + B -> C, 28 mol of A reacts with 13 mol of B. Assuming complete reaction, find the maximum amount of C in mol. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 13.0,
+        "unit": "mol",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_031",
+        "topic": "mixed_solution_concentration",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "Mix 377 mL of a 1.2 mol/L solution with 337 mL of a 1.6 mol/L solution of the same solute. Assume additive volumes. Find the concentration in mol/L. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 1.389,
+        "unit": "mol/L",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_032",
+        "topic": "mixed_solution_concentration",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "Mix 205 mL of a 0.1 mol/L solution with 106 mL of a 0.1 mol/L solution of the same solute. Assume additive volumes. Find the concentration in mol/L. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 0.1,
+        "unit": "mol/L",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_033",
+        "topic": "mixed_solution_concentration",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "Mix 178 mL of a 1 mol/L solution with 268 mL of a 0.7 mol/L solution of the same solute. Assume additive volumes. Find the concentration in mol/L. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 0.82,
+        "unit": "mol/L",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_034",
+        "topic": "mixed_solution_concentration",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "Mix 296 mL of a 0.7 mol/L solution with 474 mL of a 1 mol/L solution of the same solute. Assume additive volumes. Find the concentration in mol/L. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 0.885,
+        "unit": "mol/L",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_035",
+        "topic": "mixed_solution_concentration",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "Mix 480 mL of a 1 mol/L solution with 195 mL of a 1.6 mol/L solution of the same solute. Assume additive volumes. Find the concentration in mol/L. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 1.173,
+        "unit": "mol/L",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_036",
+        "topic": "mixed_solution_concentration",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "Mix 148 mL of a 0.4 mol/L solution with 223 mL of a 2 mol/L solution of the same solute. Assume additive volumes. Find the concentration in mol/L. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 1.362,
+        "unit": "mol/L",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_037",
+        "topic": "mixed_solution_concentration",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "Mix 450 mL of a 1.7 mol/L solution with 226 mL of a 2 mol/L solution of the same solute. Assume additive volumes. Find the concentration in mol/L. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 1.8,
+        "unit": "mol/L",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_038",
+        "topic": "mixed_solution_concentration",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "Mix 475 mL of a 1.1 mol/L solution with 369 mL of a 2 mol/L solution of the same solute. Assume additive volumes. Find the concentration in mol/L. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 1.493,
+        "unit": "mol/L",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_039",
+        "topic": "mixed_solution_concentration",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "Mix 462 mL of a 1.3 mol/L solution with 413 mL of a 1.6 mol/L solution of the same solute. Assume additive volumes. Find the concentration in mol/L. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 1.442,
+        "unit": "mol/L",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_040",
+        "topic": "mixed_solution_concentration",
+        "category": "chemistry",
+        "difficulty": "intermediate",
+        "question": "Mix 240 mL of a 0.3 mol/L solution with 363 mL of a 0.6 mol/L solution of the same solute. Assume additive volumes. Find the concentration in mol/L. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 0.481,
+        "unit": "mol/L",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_041",
+        "topic": "volumetric_flow_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 46.5 L/min to mL/s. Use 1 L=1000 mL and 1 min=60 s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 775.0,
+        "unit": "mL/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_042",
+        "topic": "volumetric_flow_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 9.3 L/min to mL/s. Use 1 L=1000 mL and 1 min=60 s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 155.0,
+        "unit": "mL/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_043",
+        "topic": "volumetric_flow_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 52.7 L/min to mL/s. Use 1 L=1000 mL and 1 min=60 s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 878.333,
+        "unit": "mL/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_044",
+        "topic": "volumetric_flow_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 30.6 L/min to mL/s. Use 1 L=1000 mL and 1 min=60 s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 510.0,
+        "unit": "mL/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_045",
+        "topic": "volumetric_flow_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 53.3 L/min to mL/s. Use 1 L=1000 mL and 1 min=60 s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 888.333,
+        "unit": "mL/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_046",
+        "topic": "volumetric_flow_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 32.4 L/min to mL/s. Use 1 L=1000 mL and 1 min=60 s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 540.0,
+        "unit": "mL/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_047",
+        "topic": "volumetric_flow_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 50.1 L/min to mL/s. Use 1 L=1000 mL and 1 min=60 s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 835.0,
+        "unit": "mL/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_048",
+        "topic": "volumetric_flow_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 16.6 L/min to mL/s. Use 1 L=1000 mL and 1 min=60 s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 276.667,
+        "unit": "mL/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_049",
+        "topic": "volumetric_flow_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 10.8 L/min to mL/s. Use 1 L=1000 mL and 1 min=60 s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 180.0,
+        "unit": "mL/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_050",
+        "topic": "volumetric_flow_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 17 L/min to mL/s. Use 1 L=1000 mL and 1 min=60 s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 283.333,
+        "unit": "mL/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_051",
+        "topic": "areal_mass_density_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 14.8 g/cm^2 to kg/m^2. Use 1 kg=1000 g and 1 m=100 cm. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 148.0,
+        "unit": "kg/m^2",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_052",
+        "topic": "areal_mass_density_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 14.5 g/cm^2 to kg/m^2. Use 1 kg=1000 g and 1 m=100 cm. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 145.0,
+        "unit": "kg/m^2",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_053",
+        "topic": "areal_mass_density_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 2.6 g/cm^2 to kg/m^2. Use 1 kg=1000 g and 1 m=100 cm. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 26.0,
+        "unit": "kg/m^2",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_054",
+        "topic": "areal_mass_density_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 13.5 g/cm^2 to kg/m^2. Use 1 kg=1000 g and 1 m=100 cm. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 135.0,
+        "unit": "kg/m^2",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_055",
+        "topic": "areal_mass_density_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 9.7 g/cm^2 to kg/m^2. Use 1 kg=1000 g and 1 m=100 cm. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 97.0,
+        "unit": "kg/m^2",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_056",
+        "topic": "areal_mass_density_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 9.9 g/cm^2 to kg/m^2. Use 1 kg=1000 g and 1 m=100 cm. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 99.0,
+        "unit": "kg/m^2",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_057",
+        "topic": "areal_mass_density_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 2.5 g/cm^2 to kg/m^2. Use 1 kg=1000 g and 1 m=100 cm. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 25.0,
+        "unit": "kg/m^2",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_058",
+        "topic": "areal_mass_density_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 7.8 g/cm^2 to kg/m^2. Use 1 kg=1000 g and 1 m=100 cm. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 78.0,
+        "unit": "kg/m^2",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_059",
+        "topic": "areal_mass_density_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 3.6 g/cm^2 to kg/m^2. Use 1 kg=1000 g and 1 m=100 cm. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 36.0,
+        "unit": "kg/m^2",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_060",
+        "topic": "areal_mass_density_conversion",
+        "category": "unit_conversion",
+        "difficulty": "intermediate",
+        "question": "Convert 5.6 g/cm^2 to kg/m^2. Use 1 kg=1000 g and 1 m=100 cm. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 56.0,
+        "unit": "kg/m^2",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_061",
+        "topic": "weighted_measurement_mean",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "A group of 30 measurements has mean 42. A second group of 12 measurements has mean 58. Find the combined mean of these dimensionless measurements. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 46.571,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_062",
+        "topic": "weighted_measurement_mean",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "A group of 8 measurements has mean 66. A second group of 29 measurements has mean 51. Find the combined mean of these dimensionless measurements. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 54.243,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_063",
+        "topic": "weighted_measurement_mean",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "A group of 25 measurements has mean 76. A second group of 28 measurements has mean 45. Find the combined mean of these dimensionless measurements. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 59.623,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_064",
+        "topic": "weighted_measurement_mean",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "A group of 6 measurements has mean 57. A second group of 17 measurements has mean 10. Find the combined mean of these dimensionless measurements. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 22.261,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_065",
+        "topic": "weighted_measurement_mean",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "A group of 23 measurements has mean 34. A second group of 7 measurements has mean 70. Find the combined mean of these dimensionless measurements. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 42.4,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_066",
+        "topic": "weighted_measurement_mean",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "A group of 24 measurements has mean 77. A second group of 16 measurements has mean 29. Find the combined mean of these dimensionless measurements. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 57.8,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_067",
+        "topic": "weighted_measurement_mean",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "A group of 16 measurements has mean 50. A second group of 23 measurements has mean 38. Find the combined mean of these dimensionless measurements. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 42.923,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_068",
+        "topic": "weighted_measurement_mean",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "A group of 27 measurements has mean 65. A second group of 10 measurements has mean 76. Find the combined mean of these dimensionless measurements. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 67.973,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_069",
+        "topic": "weighted_measurement_mean",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "A group of 23 measurements has mean 32. A second group of 14 measurements has mean 75. Find the combined mean of these dimensionless measurements. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 48.27,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_070",
+        "topic": "weighted_measurement_mean",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "A group of 26 measurements has mean 49. A second group of 11 measurements has mean 56. Find the combined mean of these dimensionless measurements. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 51.081,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_071",
+        "topic": "sample_variance_measurements",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "Four dimensionless measurements are 9, 27, 4, 18. Find their sample variance using the n-1 denominator. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 103.0,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_072",
+        "topic": "sample_variance_measurements",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "Four dimensionless measurements are 14, 15, 10, 29. Find their sample variance using the n-1 denominator. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 68.667,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_073",
+        "topic": "sample_variance_measurements",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "Four dimensionless measurements are 12, 28, 15, 7. Find their sample variance using the n-1 denominator. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 80.333,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_074",
+        "topic": "sample_variance_measurements",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "Four dimensionless measurements are 6, 22, 21, 12. Find their sample variance using the n-1 denominator. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 58.25,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_075",
+        "topic": "sample_variance_measurements",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "Four dimensionless measurements are 14, 17, 4, 29. Find their sample variance using the n-1 denominator. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 106.0,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_076",
+        "topic": "sample_variance_measurements",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "Four dimensionless measurements are 17, 12, 17, 28. Find their sample variance using the n-1 denominator. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 45.667,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_077",
+        "topic": "sample_variance_measurements",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "Four dimensionless measurements are 2, 6, 20, 30. Find their sample variance using the n-1 denominator. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 166.333,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_078",
+        "topic": "sample_variance_measurements",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "Four dimensionless measurements are 27, 5, 24, 5. Find their sample variance using the n-1 denominator. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 141.583,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_079",
+        "topic": "sample_variance_measurements",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "Four dimensionless measurements are 13, 12, 28, 30. Find their sample variance using the n-1 denominator. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 91.583,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_080",
+        "topic": "sample_variance_measurements",
+        "category": "scientific_math",
+        "difficulty": "intermediate",
+        "question": "Four dimensionless measurements are 12, 14, 11, 20. Find their sample variance using the n-1 denominator. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 16.25,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_081",
+        "topic": "independent_joint_probability",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "Two independent experimental events have success probabilities 0.66 and 0.14. Find the probability that both succeed. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 0.092,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_082",
+        "topic": "independent_joint_probability",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "Two independent experimental events have success probabilities 0.85 and 0.73. Find the probability that both succeed. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 0.621,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_083",
+        "topic": "independent_joint_probability",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "Two independent experimental events have success probabilities 0.7 and 0.2. Find the probability that both succeed. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 0.14,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_084",
+        "topic": "independent_joint_probability",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "Two independent experimental events have success probabilities 0.86 and 0.43. Find the probability that both succeed. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 0.37,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_085",
+        "topic": "independent_joint_probability",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "Two independent experimental events have success probabilities 0.1 and 0.86. Find the probability that both succeed. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 0.086,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_086",
+        "topic": "independent_joint_probability",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "Two independent experimental events have success probabilities 0.21 and 0.23. Find the probability that both succeed. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 0.048,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_087",
+        "topic": "independent_joint_probability",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "Two independent experimental events have success probabilities 0.74 and 0.81. Find the probability that both succeed. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 0.599,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_088",
+        "topic": "independent_joint_probability",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "Two independent experimental events have success probabilities 0.11 and 0.9. Find the probability that both succeed. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 0.099,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_089",
+        "topic": "independent_joint_probability",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "Two independent experimental events have success probabilities 0.82 and 0.4. Find the probability that both succeed. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 0.328,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_090",
+        "topic": "independent_joint_probability",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "Two independent experimental events have success probabilities 0.61 and 0.55. Find the probability that both succeed. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 0.336,
+        "unit": "dimensionless",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_091",
+        "topic": "background_corrected_count_rate",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "A detector records 1079 counts in 30 seconds including background. A background-only measurement records 79 counts in 19 seconds. Find the net signal count rate in 1/s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 31.809,
+        "unit": "1/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_092",
+        "topic": "background_corrected_count_rate",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "A detector records 511 counts in 11 seconds including background. A background-only measurement records 66 counts in 11 seconds. Find the net signal count rate in 1/s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 40.455,
+        "unit": "1/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_093",
+        "topic": "background_corrected_count_rate",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "A detector records 1247 counts in 23 seconds including background. A background-only measurement records 11 counts in 30 seconds. Find the net signal count rate in 1/s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 53.851,
+        "unit": "1/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_094",
+        "topic": "background_corrected_count_rate",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "A detector records 1946 counts in 27 seconds including background. A background-only measurement records 67 counts in 17 seconds. Find the net signal count rate in 1/s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 68.133,
+        "unit": "1/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_095",
+        "topic": "background_corrected_count_rate",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "A detector records 723 counts in 24 seconds including background. A background-only measurement records 16 counts in 29 seconds. Find the net signal count rate in 1/s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 29.573,
+        "unit": "1/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_096",
+        "topic": "background_corrected_count_rate",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "A detector records 1364 counts in 14 seconds including background. A background-only measurement records 64 counts in 23 seconds. Find the net signal count rate in 1/s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 94.646,
+        "unit": "1/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_097",
+        "topic": "background_corrected_count_rate",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "A detector records 1627 counts in 15 seconds including background. A background-only measurement records 85 counts in 29 seconds. Find the net signal count rate in 1/s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 105.536,
+        "unit": "1/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_098",
+        "topic": "background_corrected_count_rate",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "A detector records 1500 counts in 27 seconds including background. A background-only measurement records 49 counts in 10 seconds. Find the net signal count rate in 1/s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 50.656,
+        "unit": "1/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_099",
+        "topic": "background_corrected_count_rate",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "A detector records 1667 counts in 27 seconds including background. A background-only measurement records 62 counts in 11 seconds. Find the net signal count rate in 1/s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 56.104,
+        "unit": "1/s",
+        "tolerance": 0.0005
+    },
+    {
+        "id": "controlled_test_100",
+        "topic": "background_corrected_count_rate",
+        "category": "scientific_reasoning",
+        "difficulty": "intermediate",
+        "question": "A detector records 1635 counts in 15 seconds including background. A background-only measurement records 59 counts in 18 seconds. Find the net signal count rate in 1/s. Round to three decimal places using round-half-up; report the requested unit if applicable.",
+        "answer": 105.722,
+        "unit": "1/s",
+        "tolerance": 0.0005
+    }
+]

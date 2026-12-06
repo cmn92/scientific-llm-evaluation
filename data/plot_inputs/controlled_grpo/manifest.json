@@ -1,0 +1,20 @@
+{
+  "description": "Derived numerical data for reproducing the controlled GRPO research figures.",
+  "training_completions": 1600,
+  "evaluation_responses": 600,
+  "raw_model_responses_included": false,
+  "question_text_included": false,
+  "checkpoints_included": false,
+  "file_hashes": {
+    "independent_statistical_audit.json": "8967ae38846c866ff322628676a6877950e99b898520bab97010e58f7bf1cd5f",
+    "independent_reward_rescore.json": "72ccab59d3ccf0528c910374cca48a63f8a02bf9cb91fa5575bad59e187b1e96",
+    "training/binary/rollouts_snapshot.json": "8f24bb39a7ea10309d6ab15b5e8e85f59d8ad95f929e54aa6db485eaf16658b6",
+    "training/graded/rollouts_snapshot.json": "b9346bcbd04128d4acfcb0b496c709db26d45edd7deec778789993ff72e09d2a",
+    "evaluation/base_validation.json": "2da4b78baac26bb26e15efc5297868ea074105d60435149d8b4a93b7f7f3558f",
+    "evaluation/binary_validation.json": "8cc448e37cb03e5e4ec4ab2d43cea11e6ecafde0489ff996a81f8f48a72dc24a",
+    "evaluation/graded_validation.json": "7e96197b5bf5dc0c387dc59798869f21ecedae524c06bc1747c736aaf6ee6030",
+    "evaluation/base_fresh_test.json": "8390d7d159ebd40fe75618a862bb6fa2428d90f542522521f6166b3e7d9b66de",
+    "evaluation/binary_fresh_test.json": "13466ad5a33e200ecb04246c4ef3016deae94acc6ce685ddc99779c3a4ad9106",
+    "evaluation/graded_fresh_test.json": "b059d3eaf25c7a363424b7f259ef937e5038d4d54d6c41325b994e90ac516b2c"
+  }
+}

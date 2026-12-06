@@ -1,0 +1,728 @@
+\section{Introduction}\label{introduction}
+
+A scientific answer may be correct despite differences in formatting, notation, rounding or units. For example, 1 m and 100 cm are equivalent quantities, whereas the same numerical magnitude expressed in incompatible units is not. Evaluation systems based on exact string comparison or bare-number parsing may therefore misrepresent scientific final-answer performance. When the same evaluator supplies a reinforcement learning reward, its limitations also become limitations of the optimization objective.
+
+Work on mathematical verifiers demonstrates the value of automated correctness signals \cite{cobbe2021}. Group Relative Policy Optimization (GRPO), introduced in DeepSeekMath \cite{shao2024}, estimates relative advantages using multiple completions for a prompt rather than a separately trained value model. If all completions in a group receive the same reward, their centered reward signal vanishes. This motivates an investigation of partial credit for approximately correct numerical answers. At the same time, optimizing a proxy can produce unintended behavior \cite{skalse2022}, so reward density cannot be considered independently of reward integrity.
+
+This report asks four research questions:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  How does unit-aware verification affect recognition of correct scientific final answers?
+\item
+  Can malformed completions bypass the intended reward contract, and can targeted safeguards address the observed failure?
+\item
+  Does graded scientific reward increase the availability of informative GRPO training signals relative to binary reward?
+\item
+  Does the graded intervention improve strict final-answer accuracy on previously unseen problem families?
+\end{enumerate}
+
+The contribution is a focused empirical and engineering study, not a new policy optimization algorithm or a claim of superiority over existing symbolic verification systems. Scientific reasoning is operationalized here as scalar final-answer correctness under a specified policy; reasoning-process correctness is not established.
+
+
+\section{Related work}\label{related-work}
+
+\paragraph{Scientific evaluation and verification.} SciBench evaluates collegiate-level scientific problems across physics, chemistry and mathematics \cite{wang2024}; GPQA targets challenging expert-level questions \cite{rein2023}. These benchmarks motivate evaluating scientific problem solving beyond elementary arithmetic, but the present datasets are deliberately narrower: they contain synthetic, parameterized scalar-answer questions suitable for deterministic numerical checking. They are not substitutes for either external benchmark. Cobbe et al. \cite{cobbe2021} train verifiers to select mathematical solutions, while Math-Verify \cite{mathverify} supports numerical and symbolic equivalence. Our emphasis is complementary: physical unit conversion, numerical tolerance, completion-boundary integrity and the consequences of using that same verifier as a training reward. We do not benchmark against Math-Verify or claim that our parser is a more general symbolic system.
+
+\paragraph{Verifiable rewards and policy optimization.} PPO introduced a clipped policy-ratio surrogate for stable policy updates \cite{schulman2017}. DeepSeekMath \cite{shao2024} uses group-relative advantages in place of a learned critic, and DeepSeek-R1 illustrates how rule-based rewards can support large-scale reasoning-oriented reinforcement learning \cite{deepseek2025}. DAPO addresses zero-variation groups through dynamic sampling and changes token-level loss aggregation, among other interventions \cite{yu2025}. Liu et al. \cite{liu2025} examine normalization and length biases in GRPO-style training. Rather than filtering prompts or changing the optimizer, our controlled comparison keeps the realized question sequence, group size and generation budget fixed and changes the scalar reward mapping. The study does not test DAPO or Dr. GRPO as competing algorithms.
+
+\paragraph{Reward integrity and partial credit.} Reward gaming can arise when optimization of a proxy diverges from the intended objective \cite{skalse2022}; reward-model overoptimization has also been observed in preference-based settings \cite{gao2023}. The results in those settings do not imply that our deterministic verifier will fail in the same manner. Classical reward-shaping theory identifies conditions under which reward transformations preserve optimal policies \cite{ng1999}. Our numerical partial-credit mapping is not shown to meet those conditions, and it can change preferences over incorrect outcomes. Process supervision, in contrast, judges intermediate reasoning steps \cite{lightman2024}. Recent work derives verifiable intermediate subproblems to address sparse final-outcome feedback \cite{jiang2026} and uses algorithmic oracles for process-level agent rewards \cite{yuan2026}. Our intervention requires no step annotation or intermediate oracle, but therefore cannot distinguish correct partial reasoning from an accidentally close final value. Shao et al. \cite{shao2026} further show that apparently useful RL training signals need not faithfully track answer correctness in all settings, motivating evaluation under a reward-independent, common strict criterion.
+
+\paragraph{Generalization beyond familiar tasks.} Yue et al. \cite{yue2025} investigate whether RLVR expands reasoning capability or improves access to existing capability, including through multiple-sample evaluation. Pang and Wang \cite{pang2026} study strategy changes under out-of-distribution shifts in controlled equation-solving tasks. These results motivate separating familiar-template accuracy from transfer to new families. Our single greedy evaluation does not estimate pass-at-$k$ or the full support of the base model's output distribution; it cannot adjudicate whether RL creates new reasoning capabilities. It tests a smaller question: whether the graded reward yields more strict final-answer successes than binary reward on a frozen synthetic test. The 2026 preprints provide contemporary context, not independently replicated results in our setting.
+
+\section{Scientific evaluation framework}\label{scientific-evaluation-framework}
+
+\subsection{Datasets and inference}\label{datasets-and-inference}
+
+The development and initial held-out datasets each contain 100 deterministic synthetic questions, comprising 20 problem templates with five variants each. Both balance physics, chemistry, unit conversion, scientific mathematics and scientific reasoning. Generator seeds are 42 and 2027, respectively. Each record includes a question identifier, reference magnitude, unit, tolerance, topic, difficulty and formula information. The held-out generator introduces new structures and explicit round-half-up instructions. Difficulty labels are heuristic; generated reference checks do not constitute independent expert validation.
+
+The formal benchmark comprises three development runs per model (1,200 responses) and one held-out run per model (400 responses). Recorded model identifiers were \nolinkurl{gemma3:1b} through Ollama and \nolinkurl{deepseek/deepseek-v4.1-flash}, \nolinkurl{google/gemini-3.8-flash} and \nolinkurl{anthropic/claude-opus-5.5} through OpenRouter. Development seeds requested were 42, 123 and 456; held-out seed was 42. Temperature 0.2 was requested where supported; Claude requests omitted temperature and seed. Local and hosted generation limits were 512 and 1,024 tokens, respectively. These are recorded configurations, not independently authenticated hosted revisions. The common prompt permitted calculations and required one final line in the form \texttt{FINAL\_ANSWER:\ \textless{}numerical\ value\ and\ unit\textgreater{}}.
+
+\subsection{Verification policies}\label{verification-policies}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{Scientific final-answer verification policies.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Acceptance rule
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Acceptance rule
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+V1 exact & Trimmed string equality with canonical answer \\
+V2 numeric & Finite scalar or fraction within absolute tolerance; unit-bearing answers are not parsed \\
+V3.1 scientific & Parse quantity, normalize supported notation, convert compatible units and compare in reference units \\
+\end{longtable}
+
+The scientific verifier uses Pint for dimensional conversion. For a valid converted magnitude x and reference y with absolute tolerance t, acceptance requires $|x-y|\leq t$. Nonfinite values and unsupported suffix punctuation are rejected. An omitted unit is interpreted as the requested unit, a permissive policy that does not establish unit understanding. The corrected implementation compares decimal representations at the inclusive tolerance boundary, although underlying parsing and conversion can still involve floating-point arithmetic. All three methods depend on successful answer extraction.
+
+
+\subsection{Formal scientific verification}\label{formal-verification}
+Let a question $q$ have a reference magnitude $y_q$, reference unit $u_q$, and nonnegative absolute tolerance $\tau_q$. Let $o$ be a raw completion and $E(o)$ the answer extracted under the single-final-line contract. Define a validity predicate $V(q,o)$ that is one only when the raw completion passes the strict tag guard, extraction and parsing succeed, the values are finite, and unit conversion is admissible. The policy treats omitted units as the reference unit; biological cell counts follow the explicit cell/cells rule in the implementation. For a valid parsed pair $(x,\hat u)$, define
+\begin{align}
+\tilde y(q,o)&=C_{\hat u\to u_q}(x), \label{eq:conversion}\\
+e(q,o)&=|\tilde y(q,o)-y_q|, \label{eq:error}\\
+R_b(q,o;\tau_q)&=\begin{cases}1,& V(q,o)=1\ \text{and }e(q,o)\le\tau_q,\\0,&\text{otherwise}.\end{cases}\label{eq:binary}
+\end{align}
+Here $C$ denotes the supported unit conversion, not merely multiplication by a scale factor (absolute temperatures can require an offset). The error is only defined for valid completions. Equation~\eqref{eq:binary} represents the strict reward used in GRPO; historical V3.1 benchmarking used the earlier extraction policy without the strict raw-tag guard. The code compares decimal representations at the inclusive boundary after numerical parsing and conversion, rather than implementing arbitrary-precision arithmetic throughout.
+
+For example, with $y_q=1$ m and $\tau_q=0.001$ m, a final value of 100 cm is strictly accepted, whereas 1 s is rejected for incompatibility. A bare 1 is accepted under the declared missing-unit convention. Such acceptance does not show that the model explicitly reported or understood the unit.
+
+\begin{algorithm}[htbp]
+\caption{Strict scientific final-answer reward}\label{alg:strict}
+\begin{algorithmic}[1]
+\Require Raw completion $o$, reference $(y_q,u_q,\tau_q)$
+\Ensure Binary reward $R_b$
+\If{$o$ is not text or contains a blocked thinking-tag pattern}
+  \State \Return $0$
+\EndIf
+\State $a\gets E(o)$ using the single-final-answer contract
+\If{extraction fails} \State \Return $0$ \EndIf
+\State $(x,\hat u)\gets$ normalize and parse $a$
+\If{parse fails or a magnitude/tolerance is invalid} \State \Return $0$ \EndIf
+\If{unit omitted} \State $\hat u\gets u_q$ \EndIf
+\State $\tilde y\gets C_{\hat u\to u_q}(x)$, applying special cell-count rule if needed
+\If{conversion fails or $\tilde y$ is nonfinite} \State \Return $0$ \EndIf
+\State \Return $\mathbf{1}\{|\tilde y-y_q|\le\tau_q\}$
+\end{algorithmic}
+\end{algorithm}
+Algorithm~\ref{alg:strict} abstracts the combined strict wrapper, extractor and scientific verifier. The extraction failure flag is recorded separately from numerical or unit failure; not every rejected answer is a format error.
+
+\subsection{Benchmark results and correction}\label{benchmark-results-and-correction}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1304}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1739}}@{}}
+\caption{Development and initial held-out acceptance rates. Development results are means across three runs.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Development V1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Development V2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Development V3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Corrected V3.1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Initial held-out V3.1
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Development V1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Development V2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Development V3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Corrected V3.1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Initial held-out V3.1
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Gemma 3 1B & 15.00\% & 32.33\% & 40.33\% & 40.33\% & 19\% \\
+DeepSeek V4.1 Flash & 12.00\% & 16.00\% & 98.00\% & 100\% & 100\% \\
+Gemini 3.8 Flash & 14.67\% & 18.67\% & 99.00\% & 100\% & 100\% \\
+Claude Opus 5.5 & 15.33\% & 19.33\% & 99.00\% & 100\% & 100\% \\
+\end{longtable}
+
+Bare-number matching ranked the small local model ahead of hosted models on development data, illustrating representation-dependent ranking reversal. Investigation identified written-out Fahrenheit aliases and a reference rounding ambiguity. The exact radioactive-decay reference of 37/16 g (2.3125 g) replaced the original rounded reference, retaining a 0.0005 g tolerance. Both nearest-thousandth tie representations were thereby accepted. The corrected scientific verifier recovered 12 responses, increasing development acceptance from 1,009/1,200 to 1,021/1,200. Original outputs and judgments were retained; these post-hoc development corrections are not independent validation gains.
+
+On the initial held-out dataset, the hosted models reached a ceiling of 100\% automated acceptance. The scientific verifier accepted 19/100 local Gemma answers and produced 35 format failures, compared with a mean development format-failure rate of 3.67\%. Fifteen format failures reached the generation limit, while twenty terminated normally. This illustrates both limited discrimination at the hosted-model ceiling and the importance of separating format failure from numerical error. The historical Ollama result is not the baseline for the later Hugging Face training study.
+
+\subsection{Evaluator agreement audit}\label{evaluator-agreement-audit}
+
+A partially blinded sample of 100 development responses (25 per model; 65 distinct questions) was annotated using LLM-assisted inspection and recalculation. There were 88 correct and 12 incorrect reference judgments. Model identity and automated labels were held separately, but references and raw responses were visible.
+
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Agreement with LLM-assisted development reference annotations (n = 100).}\tabularnewline
+\toprule\noalign{}
+Metric & V1 & V2 & V3.1 \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Metric & V1 & V2 & V3.1 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+True positives & 15 & 22 & 88 \\
+False positives & 0 & 0 & 0 \\
+True negatives & 12 & 12 & 12 \\
+False negatives & 73 & 66 & 0 \\
+Recall & 17.05\% & 25.00\% & 100\% \\
+F1 & 29.13\% & 40.00\% & 100\% \\
+Agreement & 27\% & 34\% & 100\% \\
+\end{longtable}
+
+The primary improvement was recognition of correct answers. Perfect observed scientific-verifier agreement does not establish perfect general accuracy: the annotation process was not independently human-validated, the audit was development-based, and only twelve negative examples were included. One response obtained the correct dilution concentration despite a mistaken intermediate unit conversion; thirteen correct answers omitted units and were accepted by policy. These examples illustrate why final-answer scoring cannot certify derivations.
+
+\section{Adversarial reward integrity}\label{adversarial-reward-integrity}
+
+A synthetic suite constructed 14 responses per held-out reference, comprising 500 intended accepts and 900 intended rejects. Cases covered valid representations, equivalent units, tolerance violations, incompatible units, nonfinite values and malformed completion markers. The frozen evaluator passed 1,300/1,400 cases, with 100 unexpected accepts and no unexpected rejects.
+
+All observed failures shared a trust-boundary issue: a reasoning-aware extractor discarded text preceding a model-generated closing thinking tag. A completion could consequently hide an earlier final declaration and receive credit for a later correct declaration, violating the single-final-answer contract. This is a format-policy bypass, not evidence that an arbitrary wrong numerical answer was rewarded or that trained models spontaneously exploited it.
+
+A separate strict reward wrapper rejected raw thinking-tag patterns before invoking the frozen scientific evaluator. It preserved the historical benchmark policy and numerical verification code. The revised wrapper passed all 1,400 original cases and 600 additional targeted cases, yielding 2,000/2,000 passing regression cases. These cases span recurring patterns over 100 references; they do not establish universal security or immunity to reward hacking.
+
+\section{Exploratory reinforcement learning}\label{exploratory-reinforcement-learning}
+
+\subsection{Model and data}\label{model-and-data}
+
+The training study used \nolinkurl{google/gemma-3-1b-it} \cite{gemma2025}, revision \nolinkurl{dcc83ea841ab6100d6b47a070329e1ba4cf78752}. LoRA \cite{hu2021} adapted the attention projections using rank 8 and scaling alpha 16, with 1,490,944 trainable parameters. The separate GRPO dataset contained 1,000 training questions, 100 validation questions from the same 20 template families and 100 original unseen-test questions from ten other template families. Exact questions did not overlap across splits. Topic-name separation does not establish complete semantic independence.
+
+\subsection{Pilot runs}\label{pilot-runs}
+
+\begin{longtable}[]{@{}lrrr@{}}
+\caption{Exploratory GRPO training runs and validation accuracy.}\tabularnewline
+\toprule\noalign{}
+Run & Recorded steps & Learning rate & Validation accuracy \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Run & Recorded steps & Learning rate & Validation accuracy \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Base & 0 & Not applicable & 39\% \\
+Pilot 1 & 20 & 5e-6 & 39\% \\
+Pilot 2 & 100 & 2e-5 & 44\% \\
+Pilot 3 & 100 additional & 2e-5 & 47\% \\
+\end{longtable}
+
+Pilot 1 and Pilot 2 started from the original model. Pilot 3 continued the Pilot 2 adapter using a fresh optimizer/scheduler and seed 43; the resulting 200 cumulative steps were not an uninterrupted 200-step run. The selected pilot checkpoint improved validation accuracy by eight percentage points but scored 13\% on the original unseen test compared with 14\% for the base model. This motivated investigation of reward sparsity rather than further tuning against that test.
+
+\subsection{Reward and group-size diagnostics}\label{reward-and-group-size-diagnostics}
+
+The initial group diagnostic generated 80 completions over 20 prompts with groups of four. Only 5/20 groups had mixed binary rewards. Across 960 initial and pilot completions, a bare-number verifier accepted 227, whereas both a magnitude-only control (quantity parsing without dimensional checking) and the strict scientific reward accepted 321. Their agreement on these sampled responses does not imply general equivalence of the two reward functions. In particular, omitted units were common and were permitted by the scientific policy.
+
+A separate 160-completion diagnostic compared groups of four and eight. Binary mixed-group rates were 11/40 (27.5\%) and 6/20 (30\%), respectively. Increasing group size did not substantially improve signal availability in this sample. The archived individual outputs for the initial 80-completion and group-size diagnostics were lost during a runtime interruption; aggregate notebook outputs remain, while 880 pilot completions were recovered. These exploratory findings have weaker provenance than the subsequently archived controlled study.
+
+\section{Graded scientific reward}\label{graded-scientific-reward}
+
+The graded outcome reward retained strict extraction and unit verification. A strictly correct answer received 1. Otherwise, for a valid response and finite nonzero reference, the verifier was reapplied using the greater of the original tolerance and a relative tolerance equal to 1\%, 5\% or 10\% of the absolute reference magnitude, checked in that order.
+
+\begin{longtable}[]{@{}lr@{}}
+\caption{Graded outcome-reward levels in descending priority.}\tabularnewline
+\toprule\noalign{}
+Acceptance condition & Assigned reward \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Acceptance condition & Assigned reward \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Strict scientific correctness & 1.00 \\
+Within relaxed 1\% tolerance & 0.50 \\
+Within relaxed 5\% tolerance & 0.25 \\
+Within relaxed 10\% tolerance & 0.10 \\
+Otherwise & 0.00 \\
+\end{longtable}
+
+Malformed completions receive zero, and zero-reference questions receive no partial credit. The graded reward is a deterministic outcome-proximity measure, not a process reward. It can reward coincidentally near-correct answers regardless of the derivation.
+
+Retrospective rescoring of 960 recorded completions gave partial credit to 403 of the 639 strictly incorrect responses. In the group-size diagnostic, graded scoring increased mixed groups from 27.5\% to 50\% for groups of four and from 30\% to 70\% for groups of eight. These retrospective analyses motivated a prospective matched comparison. Functional and extended reward-integrity suites passed 14/14 and 35/35 cases, respectively. They do not eliminate the possibility of unintended incentives under optimization.
+
+
+\subsection{Reward definition and algorithm}\label{reward-formulation}
+Define relaxed absolute tolerances by
+\begin{equation}
+ T_q(\delta)=\max\{\tau_q,\delta|y_q|\},\qquad \delta\in\{0.01,0.05,0.10\}.
+ \label{eq:relaxed}
+\end{equation}
+For $V(q,o)=1$ and $y_q\ne0$, the graded reward is the following first-matching rule:
+\begin{equation}
+R_g(q,o)=\begin{cases}
+1, & e\le\tau_q,\\
+0.50, & \tau_q<e\le T_q(0.01),\\
+0.25, & T_q(0.01)<e\le T_q(0.05),\\
+0.10, & T_q(0.05)<e\le T_q(0.10),\\
+0, & e>T_q(0.10).
+\end{cases}\label{eq:graded}
+\end{equation}
+For invalid completions $R_g=0$; for a zero reference $R_g=R_b$. A nonfinite reference receives zero. The use of a maximum in Eq.~\eqref{eq:relaxed} prevents a partial-credit threshold from being narrower than the strict tolerance. If thresholds coincide, the corresponding interval is empty. For instance, with a 100 J reference and a strict tolerance of 0.001 J, 100 J receives one, 100.8 J receives 0.50, 104 J receives 0.25, and 109 J receives 0.10; 104 m receives zero. This illustration is not an additional experiment.
+
+\begin{algorithm}[htbp]
+\caption{Graded scientific outcome reward}\label{alg:graded}
+\begin{algorithmic}[1]
+\Require Raw completion $o$, reference $(y_q,u_q,\tau_q)$
+\Ensure Reward $R_g\in\{0,0.10,0.25,0.50,1\}$
+\State $s\gets$ strict evaluator result at $\tau_q$ (reward, extraction and format flags)
+\If{$s.\mathrm{reward}=1$} \State \Return $1$ \EndIf
+\If{$s.\mathrm{format\_error}$ or extracted answer absent} \State \Return $0$ \EndIf
+\If{$y_q=0$ or $y_q$ is nonfinite} \State \Return $0$ \EndIf
+\For{$(\delta,r)\in[(0.01,0.50),(0.05,0.25),(0.10,0.10)]$}
+ \State $\tau'\gets\max(\tau_q,\delta|y_q|)$
+ \If{$R_b(q,o;\tau')=1$} \State \Return $r$ \EndIf
+\EndFor
+\State \Return $0$
+\end{algorithmic}
+\end{algorithm}
+Algorithm~\ref{alg:graded} explicitly reuses the strict verifier at every tolerance. Partial credit cannot bypass dimensional compatibility or extraction, and all strictly correct outcomes retain maximal reward. However, maximizing the expected graded reward is not generally equivalent to maximizing the probability of strict correctness. For example, a policy that always earns 0.5 has greater graded expected reward than a policy earning one on 40\% of trials and zero otherwise, even though the latter has greater strict accuracy. This is one reason to evaluate all conditions with Eq.~\eqref{eq:binary} rather than their assigned training reward.
+
+\section{Controlled experiment}\label{controlled-experiment}
+
+\subsection{Design and frozen evaluation protocol}\label{design-and-frozen-evaluation-protocol}
+
+Binary and graded reward conditions each began from the same original instruction checkpoint. Both used seed 42, the same training pool, four sampled completions per group, and 200 recorded optimization steps (800 completions per condition). The training budget, final-checkpoint selection rule and strict evaluation metric were frozen before the final experiment. The realized training question sequences were subsequently verified to match at all 800 positions, with 200 distinct questions in each condition.
+
+\begin{longtable}[]{@{}ll@{}}
+\caption{Controlled GRPO training configuration.}\tabularnewline
+\toprule\noalign{}
+Configuration & Value \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Configuration & Value \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Training steps / generations per prompt & 200 / 4 \\
+Learning rate & 2e-5 \\
+Sampling temperature / top-p & 0.7 / 0.95 \\
+Maximum completion length & 512 tokens \\
+LoRA rank / alpha / dropout & 8 / 16 / 0 \\
+Trainable projections & q, k, v, o \\
+Microbatch / gradient accumulation & 1 / 4 \\
+Reward scaling / loss & Group / GRPO \\
+KL coefficient (beta) & 0 \\
+Optimizer / max gradient norm & AdamW / 1.0 \\
+Base precision & FP16; trainable adapter parameters FP32 \\
+Final evaluation & Greedy, 512 new tokens, batch size 4 \\
+\end{longtable}
+
+Following a Colab quota interruption before a completed checkpoint, the controlled experiment was restarted on Kaggle using one Tesla T4. Both arms used the same Kaggle software environment: PyTorch 2.11.0+cu130, Transformers 5.24.0, TRL 1.19.0, PEFT 0.22.0, Accelerate 1.15.0 and Pint 0.25.3. Checkpoints were backed up to a private repository at ten-step intervals, with adapter, optimizer, scheduler, RNG and rollout records. The training infrastructure was amended without changing the planned scientific outcome or generation budget. Checkpoint recovery does not guarantee bitwise equivalence to uninterrupted training.
+
+A fresh 100-question test (seed 2029; ten problem families with ten variants each) was generated and fingerprinted before controlled training. It had no exact question or topic-name overlap with the prior GRPO splits. The primary outcome was the strict fresh-test accuracy difference between the final graded and binary adapters. Validation accuracy, formatting and informative gradient rate were secondary outcomes. The base model and both final adapters each completed both evaluation splits, yielding 600 responses. Partial credit was never used for evaluation.
+
+
+\subsection{GRPO objective and gradient sparsity}\label{grpo-objective}
+Let $o_1,\ldots,o_G$ denote completions sampled for one prompt from the rollout policy $\pi_{\theta_{\mathrm{old}}}$. The reward $r_i$ equals either $R_b(q,o_i;\tau_q)$ or $R_g(q,o_i)$, depending on the arm. Following group-scaled GRPO \cite{shao2024,trl2026}, define
+\begin{align}
+\bar r&=G^{-1}\sum_{i=1}^{G}r_i,\label{eq:mean}\\
+\hat A_i&=\frac{r_i-\bar r}{s_r+\eta},\label{eq:advantage}
+\end{align}
+where $s_r$ is the within-group standard deviation and $\eta>0$ is the numerical stabilizer used by the implementation. The advantage is shared across active completion tokens. The token-level likelihood ratio is
+\begin{equation}
+\rho_{i,t}(\theta)=\frac{\pi_\theta(o_{i,t}\mid q,o_{i,<t})}{\pi_{\theta_{\mathrm{old}}}(o_{i,t}\mid q,o_{i,<t})}.
+\label{eq:ratio}
+\end{equation}
+With the recorded \texttt{loss\_type=grpo} (sequence-length normalization), the per-group clipped surrogate loss is written in its standard token form as
+\begin{align}
+\mathcal L(\theta)=-\frac1G\sum_{i=1}^{G}\frac1{L_i}\sum_{t=1}^{L_i}
+\min\Big[&\rho_{i,t}(\theta)\hat A_i,\notag\\
+&\operatorname{clip}(\rho_{i,t}(\theta),1-\epsilon,1+\epsilon)\hat A_i\Big],
+\label{eq:grpo}
+\end{align}
+where $L_i$ is the number of active completion tokens after masking. The loss is averaged over training groups; Eq.~\eqref{eq:grpo} states the mathematical surrogate, not the full distributed trainer implementation. The installed TRL 1.19.0 documentation specifies token-level ratios, symmetric clipping with $\epsilon=0.2$ when not overridden, and one policy iteration per generated batch by default \cite{trl2026}. Group scaling and \texttt{beta=0} were explicitly configured, so the usual KL penalty against a reference policy is absent. No reference-policy regularization was evaluated. The study retains GRPO sequence normalization rather than introducing the alternative DAPO or Dr. GRPO objectives. These choices are shared across arms, although they may affect the absolute results.
+
+For a linear projection with frozen weight $W_0\in\mathbb R^{d_{\rm out}\times d_{\rm in}}$, LoRA \cite{hu2021} uses
+\begin{equation}
+ W=W_0+\frac{\alpha}{r}BA,\quad
+ B\in\mathbb R^{d_{\rm out}\times r},\quad A\in\mathbb R^{r\times d_{\rm in}},
+ \label{eq:lora}
+\end{equation}
+with rank $r=8$ and $\alpha=16$. Only the adapter matrices for the attention query, key, value and output projections are optimized. The frozen base and identical adapter architecture ensure that the experimental change is the reward mapping rather than trainable capacity.
+
+If every reward within a group is equal, Eq.~\eqref{eq:advantage} gives $\hat A_i=0$ for all $i$. In the absence of KL or other auxiliary losses, this group supplies no new reward-driven policy-gradient signal. A zero gradient does not preclude an optimizer update from existing momentum. Conversely, a mixed group does not guarantee a finite nonzero gradient: numerical overflow, cancellation or other training effects can intervene.
+
+\paragraph{Illustrative probabilistic model.} For conditionally independent and identically distributed binary completions with correctness probability $p_q$, the probability of a mixed group is
+\begin{equation}
+ P_{\rm mixed}(q;G)=1-p_q^G-(1-p_q)^G.\label{eq:mixedbinary}
+\end{equation}
+For a categorical graded reward with probabilities $p_{q,k}$ over $K$ distinct levels, the analogous expression is
+\begin{equation}
+ P_{\rm mixed}^{(K)}(q;G)=1-\sum_{k=1}^K p_{q,k}^{G}.\label{eq:mixedgraded}
+\end{equation}
+The derivation subtracts the disjoint events that every completion has the same reward. Splitting the incorrect class into distinct positive-probability levels decreases the probability of a uniform group in this idealized model for $G>1$. For illustration, $p_q=0.2$ gives $P_{\rm mixed}=0.5888$ at $G=4$ and $0.8322$ (rounded) at $G=8$. These are theoretical examples, not observed rates. Questions vary in difficulty, completions may be correlated, and the policy changes during training. In particular, pooling all completions to estimate a single $p$ can overpredict mixed-group availability when question-specific correctness probabilities are heterogeneous. Thus Eqs.~\eqref{eq:mixedbinary}--\eqref{eq:mixedgraded} motivate, rather than replace, the empirical group-level diagnostics.
+
+\begin{algorithm}[htbp]
+\caption{Matched GRPO experiment and frozen evaluation}\label{alg:training}
+\begin{algorithmic}[1]
+\Require Base checkpoint, training pool, frozen evaluation splits, seed 42
+\For{$R\in\{R_b,R_g\}$}
+ \State Initialize original model and fresh LoRA adapter with same seed
+ \For{$j=1,\ldots,200$}
+  \State Sample next question under the seeded training sampler
+  \State Sample $G=4$ completions using the current rollout policy
+  \State Score assigned rewards $R$ and log strict binary correctness
+  \State Compute group advantages using Eq.~\eqref{eq:advantage}
+  \State Attempt AdamW update using Eq.~\eqref{eq:grpo} and FP16 scaling
+  \State Record gradient norm, rewards, response identifiers and completions
+  \If{$j$ is a multiple of 10} \State Save and verify recoverable checkpoint \EndIf
+ \EndFor
+ \State Retain the prespecified step-200 adapter, recording any deviations
+\EndFor
+\State Verify that the realized training question sequences match
+\State Evaluate base and both final adapters with greedy decoding and $R_b$
+\State \Return Training diagnostics and paired strict evaluation results
+\end{algorithmic}
+\end{algorithm}
+Algorithm~\ref{alg:training} summarizes the actual experimental procedure at the group/step level. The trainer handled gradient accumulation, clipping and AMP; verified checkpoint restoration was used when pausing. The final checkpoint rule remained fixed even when a stability deviation required a documented decision before evaluation.
+
+\subsection{Analysis}\label{analysis}
+
+A mixed reward group contains at least two distinct assigned rewards. A finite nonzero logged gradient norm operationally indicates an informative gradient step. The two measures are related but need not coincide, especially under numerical overflow. A zero current gradient does not rule out parameter changes from optimizer momentum or weight decay.
+
+Paired accuracy comparisons use exact two-sided McNemar tests. Because individual variants share templates, an additional exploratory sensitivity analysis flips the signs of entire template-level paired accuracy differences and computes an exact two-sided tail probability. It assumes independent, sign-exchangeable template differences under the null. Neither analysis estimates variability across training seeds. P-values are unadjusted and interpreted descriptively, with the fresh-test contrast retained as the primary outcome.
+
+
+\paragraph{Operational metrics and paired tests.} For recorded step $j$, let $g_j$ be its logged gradient norm, and $r_{ji}$ its assigned rewards. With $S=200$, the finite nonzero gradient rate $I$ and mixed-group rate $M$ are
+\begin{align}
+ I&=\frac1S\sum_{j=1}^{S}\mathbf{1}\{g_j\text{ finite},\ g_j>0\},\label{eq:informative}\\
+ M&=\frac1S\sum_{j=1}^{S}\mathbf{1}\{\max_i r_{ji}>\min_i r_{ji}\}.\label{eq:mixrate}
+\end{align}
+For evaluation questions $q_1,\ldots,q_N$ with greedy completions $o_i^{(m)}$, strict accuracy is
+\begin{equation}
+ a_m=\frac1N\sum_{i=1}^N R_b(q_i,o_i^{(m)};\tau_{q_i}).\label{eq:accuracy}
+\end{equation}
+The primary effect is $100(a_g-a_b)$ percentage points on the fresh test. For paired models, let $b$ count incorrect-to-correct transitions and $c$ correct-to-incorrect transitions. The exact two-sided McNemar probability \cite{mcnemar1947}, conditional on $n=b+c>0$ discordant pairs, is
+\begin{equation}
+ p_{\rm McN}=\min\left(1,\;2\sum_{k=0}^{\min(b,c)}\binom{n}{k}2^{-n}\right),\label{eq:mcnemar}
+\end{equation}
+with $p=1$ for $n=0$. As a sensitivity analysis, define $d_h=\sum_{i\in h}(R_{b,i}^{(2)}-R_{b,i}^{(1)})$ for template $h$, where both models are scored by the strict evaluator. For the $H$ equally sized template families in a split, the enumerated sign-flip tail probability is
+\begin{equation}
+ p_{\rm template}=2^{-H}\sum_{z\in\{-1,1\}^{H}}
+ \mathbf{1}\left\{\left|\sum_{h=1}^H z_h d_h\right|\ge\left|\sum_{h=1}^H d_h\right|\right\}.
+ \label{eq:signflip}
+\end{equation}
+This follows the principle of preserving the unit of exchangeability in permutation or sign-flip inference \cite{winkler2014}. It is a sensitivity calculation for the fixed evaluated models under independent, sign-symmetric template differences; it is not a randomized training-treatment test and does not resolve single-seed uncertainty. The primary contrast was frozen before evaluation, whereas the template-level analysis was performed after observing the outcomes. Neither analysis adjusts for multiple secondary contrasts.
+
+\section{Controlled results}\label{controlled-results}
+
+\subsection{Gradient availability and rewards}\label{gradient-availability-and-rewards}
+
+\begin{longtable}[]{@{}lrr@{}}
+\caption{Controlled training statistics (200 recorded steps and 800 completions per arm).}\tabularnewline
+\toprule\noalign{}
+Metric & Binary & Graded \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Metric & Binary & Graded \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Recorded steps & 200 & 200 \\
+Generated completions & 800 & 800 \\
+Finite nonzero gradient steps & 63 & 115 \\
+Zero gradient steps & 137 & 84 \\
+Nonfinite gradient steps & 0 & 1 \\
+Finite nonzero gradient rate & 31.5\% & 57.5\% \\
+Mixed reward group rate & 31.5\% & 58.0\% \\
+Strictly correct rollouts & 301 & 288 \\
+Strict rollout accuracy & 37.625\% & 36.0\% \\
+Format errors & 44 & 44 \\
+\end{longtable}
+
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.88\linewidth,height=0.33\textheight,keepaspectratio]{figures/controlled_grpo/figure_02_gradient_availability.pdf}
+\captionof{figure}{Gradient availability across the controlled conditions.}
+\end{minipage}\par\medskip
+
+Graded reward increased the finite nonzero gradient rate by 26 percentage points, or 82.54\% relative to binary reward. There were 52 additional finite nonzero steps at the same generation budget. The mixed-group rate increased by 26.5 percentage points. However, strict sampled training accuracy was 1.625 percentage points lower in the graded condition. Higher assigned rewards are not comparable across the two objectives and do not themselves demonstrate better performance.
+
+\begin{longtable}[]{@{}lrr@{}}
+\caption{Assigned reward counts by training condition.}\tabularnewline
+\toprule\noalign{}
+Reward & Binary completions & Graded completions \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Reward & Binary completions & Graded completions \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 499 & 176 \\
+0.10 & 0 & 11 \\
+0.25 & 0 & 105 \\
+0.50 & 0 & 220 \\
+1 & 301 & 288 \\
+\end{longtable}
+
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.88\linewidth,height=0.33\textheight,keepaspectratio]{figures/controlled_grpo/figure_03_reward_distribution.pdf}
+\captionof{figure}{Assigned reward distribution.}
+\end{minipage}\par\medskip
+
+\IfFileExists{figures/controlled_grpo/figure_04_training_dynamics.pdf}{%
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.88\linewidth,height=0.33\textheight,keepaspectratio]{figures/controlled_grpo/figure_04_training_dynamics.pdf}
+\captionof{figure}{Training dynamics, using trailing 20-step averages.}
+\end{minipage}\par\medskip
+}{\par\smallskip\noindent\textit{The rolling training-dynamics figure is omitted in this build because the original per-step plot is unavailable. The reproducibility appendix describes how to generate it.}\par\smallskip}
+
+When reproduced locally, the rolling curves are descriptive; overlapping windows are not independent observations. The graded condition assigned partial credit to 336 completions and increased reward differentiation within groups without increasing the number of strictly correct sampled answers.
+
+\subsection{Numerical stability}\label{numerical-stability}
+
+One graded gradient norm was NaN at step 62. Subsequent gradients were finite, all 1,490,944 final adapter parameters were finite and the inspected final optimizer state contained no nonfinite values. The final FP16 scaler value was 32,768 and scheduler \texttt{last\_epoch} was 199. The unchanged learning rate immediately after the event, together with the recovered states, is consistent with a skipped optimizer update following an overflow, although the skipped-step flag was not explicitly logged. The binary condition had no recorded nonfinite gradients.
+
+The original zero-nonfinite-gradient criterion failed for the graded arm. Before evaluating the fresh test, a documented decision retained the final checkpoint as trained, without changing the metric or checkpoint selection rule. Thus both conditions completed the intended generation budget, but the graded run likely completed one fewer successful optimizer update. This is a protocol deviation and limitation, not a reason to silently discard the result.
+
+\subsection{Accuracy and generalization}\label{accuracy-and-generalization}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\caption{Strict evaluation accuracy and format errors (100 questions per split and model).}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Validation correct / 100
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Fresh test correct / 100
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Validation format errors
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Fresh test format errors
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Validation correct / 100
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Fresh test correct / 100
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Validation format errors
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Fresh test format errors
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Original Gemma & 39 & 17 & 3 & 4 \\
+Binary GRPO & 41 & 16 & 5 & 8 \\
+Graded GRPO & 51 & 19 & 5 & 6 \\
+\end{longtable}
+
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.88\linewidth,height=0.33\textheight,keepaspectratio]{figures/controlled_grpo/figure_01_final_accuracy.pdf}
+\captionof{figure}{Strict scientific accuracy for the base and trained models.}
+\end{minipage}\par\medskip
+
+The graded model improved validation accuracy by 12 percentage points over the base and 10 over binary GRPO. On the prespecified fresh test, graded accuracy exceeded binary accuracy by only three points (four improved questions, one regressed). Graded performance exceeded the base by two points; binary performance was one point below the base.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\caption{Paired accuracy comparisons. P-values are exploratory and unadjusted; the final row is the prespecified primary contrast.}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Split and contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Change (pp)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Improved / regressed questions
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Exact McNemar p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Template sign-flip p
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Split and contrast
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Change (pp)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Improved / regressed questions
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Exact McNemar p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Template sign-flip p
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Validation: base to binary & +2 & 7 / 5 & 0.774414 & 0.765625 \\
+Validation: base to graded & +12 & 15 / 3 & 0.007538 & 0.062500 \\
+Validation: binary to graded & +10 & 12 / 2 & 0.012939 & 0.074219 \\
+Fresh test: base to binary & -1 & 1 / 2 & 1.000000 & 1.000000 \\
+Fresh test: base to graded & +2 & 3 / 1 & 0.625000 & 0.500000 \\
+Fresh test: binary to graded (primary) & +3 & 4 / 1 & 0.375000 & 0.500000 \\
+\end{longtable}
+
+Question-level validation comparisons involving graded training were nominally below 0.05, but neither remained below that threshold in the template-level sensitivity analysis. The primary fresh-test comparison was inconclusive under both tests. These observations do not establish equivalence between reward policies or an absence of any benefit.
+
+\subsection{Topic-level performance}\label{topic-level-performance}
+
+Validation improvements under graded reward relative to the base were concentrated in signed impulse, arithmetic mean measurements and solute amount from molarity (each +60 percentage points across five variants). Integer half-life accuracy declined by 20 points. The validation improvements therefore did not extend uniformly across all familiar families.
+
+\par\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.88\linewidth,height=0.33\textheight,keepaspectratio]{figures/controlled_grpo/figure_05_unseen_topic_accuracy.pdf}
+\captionof{figure}{Accuracy across all ten fresh unseen problem families.}
+\end{minipage}\par\medskip
+
+On the fresh test, five families remained entirely unsolved by the graded model. Independent joint probability accounted for ten of its nineteen correct answers and was already solved perfectly by the base model. The graded model improved sample variance and spring potential energy relative to the base, but the overall transfer evidence remained limited.
+
+\section{Reproducibility audit}\label{reproducibility-audit}
+
+The archived controlled-study evidence passed ZIP integrity and SHA-256 verification for 37 files. The dataset fingerprints matched the frozen protocol. All 1,200 train, validation and fresh-test canonical reference representations were accepted. Independent local recalculation reproduced the training summaries, evaluation accuracies and paired tests. Reapplying the original frozen scoring code reproduced all binary rewards, graded rewards and format labels across 1,600 training completions and all correctness, reward and format labels across 600 final evaluation responses. There were zero scoring mismatches.
+
+Both arms used exactly 200 distinct prompts, each with four completions, and their recorded prompt sequences matched at every position. This verifies a central experimental control, while not establishing identical sampled responses or exact optimizer-update equivalence. The final plotting scripts and derived numerical inputs enable CPU-only figure regeneration without model weights, raw responses or API credentials. Raw model outputs and full checkpoints are retained privately. \textbf{Data and code availability.} The author maintains a local research repository with evaluation code, dataset generators, derived numerical plotting inputs and manuscript source. The raw hosted outputs are not included in the derived plotting inputs; redistribution terms must be reviewed before broader sharing. Figure regeneration from exported numerical records is distinct from full independent reproduction of the original training. The planned release does not assert that the repository is already public or that all private evidence is openly available. The reproducibility audit establishes repeatability of scoring under the original policy, not independent correctness of the verifier or reference answers.
+
+\section{Discussion}\label{discussion}
+
+The results can be situated in the literature without equating these experiments to larger RLVR studies. DAPO's dynamic sampling addresses zero-variation groups by changing the sample selection mechanism \cite{yu2025}; our matched question sequence isolates reward variation without additional rollouts. The graded reward's increase in mixed groups is consistent with Eq.~\eqref{eq:mixedgraded}, but its training accuracy is slightly lower. This distinction reinforces the motivation for proxy-reward scrutiny \cite{skalse2022,gao2023,shao2026}. The small fresh-test difference and weakening template-level validation evidence are compatible with concerns about transfer under RLVR \cite{yue2025,pang2026}, but our design cannot distinguish strategy changes, increased sampling efficiency or acquisition of new skills. In future work, verifiable intermediate subproblems and process rewards \cite{jiang2026,yuan2026,lightman2024} offer distinct alternatives to numerical proximity.
+
+Three results emerge. First, representation-aware evaluation reduced false rejection in the finite annotation audit, and targeted adversarial testing identified an extraction-policy vulnerability that ordinary benchmarking did not expose. Second, graded numerical rewards materially increased the availability of group-relative learning signals in the matched training run. This is direct empirical evidence about the observed reward and gradient distributions. Third, the stronger validation result did not establish a generalization benefit under the primary test. Even the validation evidence weakened when the shared problem templates were treated as the units of the sensitivity analysis.
+
+The findings suggest that reward density and reward informativeness are distinct. Numerical proximity may create useful differentiation among previously tied incorrect completions, but it cannot determine whether a model has learned a reusable scientific principle. The small model could learn familiar calculations, output conventions or associations without transferring to new problem structures. The present design does not identify which mechanism produced the observed improvement. A process-aware verifier, carefully designed curriculum or other reward construction could be compared in future work, but none was tested here.
+
+\section{Limitations and future work}\label{limitations-and-future-work}
+
+The controlled comparison used one training seed, one small checkpoint, a small generation budget and deterministic synthetic problem families. Questions within templates are correlated; the template-level analysis still rests on few templates and an exchangeability assumption. The study does not support population-level claims about GRPO training effects. The use of one greedy response per item is insufficient for claims about pass-at-$k$, exploration, or reasoning-capacity expansion. Shared group-normalization and sequence-length choices can also bias the optimization objective; we did not ablate these choices. The base and hosted benchmark models have different inference configurations, and the historical local Gemma scores should not be directly conflated with the later Hugging Face baseline.
+
+The verifier accepts omitted units, has restricted grammar and relies on generated references and numerical tolerances. The development annotation audit was LLM-assisted rather than independently expert-validated. The adversarial suite was targeted, not exhaustive. Partial credit can reward an incorrect derivation or a numerically close guess. The single nonfinite graded step, runtime interruptions and incomplete raw archival of two exploratory diagnostics further limit exact replication. The final controlled evidence is intact, but scoring reproducibility is not training determinism.
+
+A separate, prospectively specified replication could use multiple training seeds, a larger collection of independent template families, independently checked scientific references and annotations, stronger reward-manipulation tests and explicit optimizer skipped-step logging. Further model selection must use new test material rather than tuning against the already inspected fresh test.
+
+\section{Conclusion}\label{conclusion}
+
+This project connects scientific answer verification, adversarial reward testing and controlled reinforcement learning. In the observed matched experiment, graded rewards increased finite nonzero gradient availability from 31.5\% to 57.5\%, and familiar-template accuracy from 41\% to 51\%, relative to binary reward. However, the prespecified unseen-template accuracy difference was only three percentage points, with inconclusive statistical evidence. The results establish a reproducible experimental workflow and illustrate why richer verifiable rewards, scientific correctness and generalization should be evaluated separately.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{cobbe2021}
+Cobbe, K., et al. (2021). Training verifiers to solve math word problems. arXiv:2110.14168. \url{https://arxiv.org/abs/2110.14168}
+
+\bibitem{shao2024}
+Shao, Z., et al. (2024). DeepSeekMath: Pushing the limits of mathematical reasoning in open language models. arXiv:2402.03300. \url{https://arxiv.org/abs/2402.03300}
+
+\bibitem{skalse2022}
+Skalse, J., Howe, N., Krasheninnikov, D., and Krueger, D. (2022). Defining and characterizing reward gaming. Advances in Neural Information Processing Systems, 35. \url{https://arxiv.org/abs/2209.13085}
+
+\bibitem{wang2024}
+Wang, X., et al. (2024). SciBench: Evaluating college-level scientific problem-solving abilities of large language models. arXiv:2307.10635, v3. \url{https://arxiv.org/abs/2307.10635}
+
+\bibitem{rein2023}
+Rein, D., et al. (2023). GPQA: A graduate-level Google-proof Q\&A benchmark. arXiv:2311.12022. \url{https://arxiv.org/abs/2311.12022}
+
+\bibitem{mathverify}
+Hugging Face. (n.d.). Math-Verify [software]. \url{https://github.com/huggingface/Math-Verify}
+
+\bibitem{schulman2017}
+Schulman, J., Wolski, F., Dhariwal, P., Radford, A., and Klimov, O. (2017). Proximal policy optimization algorithms. arXiv:1707.06347. \url{https://arxiv.org/abs/1707.06347}
+
+\bibitem{deepseek2025}
+DeepSeek-AI et al. (2025). DeepSeek-R1: Incentivizing reasoning capability in LLMs via reinforcement learning. arXiv:2501.12948. \url{https://arxiv.org/abs/2501.12948}
+
+\bibitem{yu2025}
+Yu, Q., et al. (2025). DAPO: An open-source LLM reinforcement learning system at scale. arXiv:2503.14476. \url{https://arxiv.org/abs/2503.14476}
+
+\bibitem{liu2025}
+Liu, Z., et al. (2025). Understanding R1-Zero-like training: A critical perspective. arXiv:2503.20783. \url{https://arxiv.org/abs/2503.20783}
+
+\bibitem{gao2023}
+Gao, L., Schulman, J., and Hilton, J. (2023). Scaling laws for reward model overoptimization. Proceedings of the 40th International Conference on Machine Learning, PMLR 202, 10835--10866. \url{https://proceedings.mlr.press/v202/gao23h.html}
+
+\bibitem{ng1999}
+Ng, A. Y., Harada, D., and Russell, S. (1999). Policy invariance under reward transformations: Theory and application to reward shaping. International Conference on Machine Learning. \url{https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf}
+
+\bibitem{lightman2024}
+Lightman, H., et al. (2024). Let's verify step by step. International Conference on Learning Representations. \url{https://arxiv.org/abs/2305.20050}
+
+\bibitem{jiang2026}
+Jiang, X., Tang, Z., Lin, W., Yue, Y., Wang, S., and Huang, G. (2026). From reasoning chains to verifiable subproblems: Curriculum reinforcement learning enables credit assignment for LLM reasoning. arXiv:2605.22074 (preprint). \url{https://arxiv.org/abs/2605.22074}
+
+\bibitem{yuan2026}
+Yuan, H., et al. (2026). Verifiable process rewards for agentic reasoning. arXiv:2605.10325 (preprint). \url{https://arxiv.org/abs/2605.10325}
+
+\bibitem{shao2026}
+Shao, R., et al. (2026). Spurious rewards: Rethinking training signals in RLVR. Proceedings of the 43rd International Conference on Machine Learning, PMLR 306, 110167--110207. \url{https://proceedings.mlr.press/v306/shao26d.html}
+
+\bibitem{yue2025}
+Yue, Y., et al. (2025). Does reinforcement learning really incentivize reasoning capacity in LLMs beyond the base model? Advances in Neural Information Processing Systems. \url{https://arxiv.org/abs/2504.13837}
+
+\bibitem{pang2026}
+Pang, Z., and Wang, Y.-X. (2026). Not all reasoning generalizes: A case study on learning generalizable reasoning strategies in RLVR. arXiv:2611.03627 (preprint). \url{https://arxiv.org/abs/2611.03627}
+
+\bibitem{gemma2025}
+Gemma Team. (2025). Gemma 3 technical report. arXiv:2503.19786. \url{https://arxiv.org/abs/2503.19786}
+
+\bibitem{hu2021}
+Hu, E. J., et al. (2021). LoRA: Low-rank adaptation of large language models. arXiv:2106.09685. \url{https://arxiv.org/abs/2106.09685}
+
+\bibitem{trl2026}
+Hugging Face. (2026). TRL v1.19.0 documentation: GRPO Trainer [software documentation]. \url{https://huggingface.co/docs/trl/v1.19.0/grpo_trainer}
+
+\bibitem{mcnemar1947}
+McNemar, Q. (1947). Note on the sampling error of the difference between correlated proportions or percentages. Psychometrika, 12, 153--157. \url{https://doi.org/10.1007/BF02295996}
+
+\bibitem{winkler2014}
+Winkler, A. M., Ridgway, G. R., Webster, M. A., Smith, S. M., and Nichols, T. E. (2014). Permutation inference for the general linear model. NeuroImage, 92, 381--397. \url{https://doi.org/10.1016/j.neuroimage.2014.01.060}
+\end{thebibliography}
+
+\appendix
+
+\section{Reproducing the controlled figures}\label{reproducing-the-controlled-figures}
+
+From the repository root, with NumPy and Matplotlib installed in the recorded environment:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python}\NormalTok{ plot\_controlled\_grpo.py}
+\end{Highlighting}
+\end{Shaded}
+
+The script reads derived numerical inputs under \texttt{data/plot\_inputs/controlled\_grpo/} and creates five PNGs and five vector PDFs under \texttt{figures/controlled\_grpo/}. The private-data export script is \texttt{export\_grpo\_plot\_data.py}; it is only needed when rebuilding the plotting inputs from the original evidence. A public or shared repository must include the derived inputs and plotting script before this command can work in a fresh clone.
+
+Fresh-test file SHA-256: \nolinkurl{4c7f5363e5e5333e6ba93f39e7752622bb62a851005d1cb66defbb203104ad2b}.
+
+
+\section{Reproduction checklist and artifact provenance}
+The controlled run used Python 3.13.16, PyTorch 2.11.0+cu130, Transformers 5.24.0, TRL 1.19.0, PEFT 0.22.0, Accelerate 1.15.0, Datasets 4.8.5, Pint 0.25.3 and huggingface\_hub 1.33.0. The initial checkpoint was the pinned Gemma revision reported in Section~\ref{model-and-data}. The environment lock, frozen protocol and checksummed evidence were retained in private backup storage. The controlled training script used a single Tesla T4 and a full 200-step schedule with saved optimizer, scheduler and RNG state. The graded arm's nonfinite event is retained in the logs and the decision to evaluate the final adapter is preserved. To reproduce the exact figures, run the plotting script from the research repository, then copy the resulting five vector PDF figures into the LaTeX source package under \texttt{figures/controlled\_grpo/}. This source also contains reconstructed summary figures based on the verified aggregate values, for a standalone build without private artifacts. The rolling per-step figure requires the author's actual exported records and is not reconstructed from aggregates.
+
+\paragraph{Disclosure.} This is an independent, non-peer-reviewed research preprint. LLM assistance was used for code development, manuscript preparation and the partially blinded annotation audit. The audit was not an independent human expert assessment. All reported scores describe the recorded experiments and subsequent deterministic rescoring, not an independently executed full replication.

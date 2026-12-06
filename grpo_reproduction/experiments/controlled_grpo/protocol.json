@@ -1,0 +1,44 @@
+{
+    "experiment": "Binary versus graded scientific GRPO",
+    "model": "google/gemma-3-1b-it",
+    "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+    "training_steps_per_arm": 200,
+    "learning_rate": 2e-05,
+    "num_generations": 4,
+    "training_seed": 42,
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "max_completion_length": 512,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "beta": 0.0,
+    "precision": "fp16",
+    "reward_functions": {
+        "binary": "strict_scientific_reward_v2",
+        "graded": "graded_scientific_reward_v3"
+    },
+    "graded_thresholds": {
+        "strict_correct": 1.0,
+        "within_1_percent": 0.5,
+        "within_5_percent": 0.25,
+        "within_10_percent": 0.1,
+        "otherwise": 0.0
+    },
+    "evaluation": {
+        "metric": "strict scientific accuracy",
+        "decoding": "greedy",
+        "max_new_tokens": 512,
+        "checkpoint": "final_200_step_adapter",
+        "primary_outcome": "fresh unseen test accuracy",
+        "secondary_outcomes": [
+            "validation accuracy",
+            "format compliance",
+            "informative gradient step rate"
+        ]
+    },
+    "dataset_fingerprints": {
+        "train": "89be0d019afb0bfe88814a6d12acd1ed93f8a4c691de8d155ebe05838fbba296",
+        "validation": "e8b7b7a50e5bda86df8d2e2c518b1984c74a596b50c2ea8b2c7a701c76cc1068",
+        "fresh_test_file": "4c7f5363e5e5333e6ba93f39e7752622bb62a851005d1cb66defbb203104ad2b"
+    }
+}

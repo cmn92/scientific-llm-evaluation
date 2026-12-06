@@ -39,3 +39,19 @@ backups/
 
 # API model catalog
 available_models.json
+# Private experimental evidence and raw model responses
+/results/
+
+# Compressed local research archives
+/grpo_preprint_source*.zip
+
+# LaTeX build artifacts
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.toc
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz
+/paper/preprint.pdf
+

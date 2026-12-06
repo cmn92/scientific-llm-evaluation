@@ -1,0 +1,13 @@
+{
+    "reason": "Colab GPU interruption",
+    "scientific_protocol_changed": false,
+    "checkpoint_frequency": {
+        "previous": 50,
+        "revised": 10
+    },
+    "storage": "persistent Google Drive",
+    "checkpoint_validation": "SHA256",
+    "rollout_recovery": "checkpoint-aligned snapshots",
+    "retain_all_checkpoints": true,
+    "training_script_sha256": "c4fa7755239513c91cf88771bc840be8fddc968e020edd115e05e0cd307e7dfb"
+}

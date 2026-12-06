@@ -1,0 +1,67 @@
+{
+  "dataset_version": "grpo_v1",
+  "seeds": {
+    "train": 62001,
+    "validation": 62002,
+    "test": 62003
+  },
+  "rounding": "half_up",
+  "decimal_places": 3,
+  "tolerance": 0.0005,
+  "existing_benchmarks": {
+    "scientific_problems.json": "c80a8049d7ef9c89c5f1e98b408ae1ac948c85dd713775e86386f5d4d6733dac",
+    "scientific_heldout.json": "b0502a1fe287b7a3d330a5c057360ad78be42f1e636eaa43c41f2ab395f8b814"
+  },
+  "generator_sha256": "818ac92c661277993f6e140286d7112bee9b99d074813d8f136c487dd85aa744",
+  "splits": {
+    "train": {
+      "questions": 1000,
+      "templates": 20,
+      "categories": {
+        "physics": 200,
+        "scientific_math": 200,
+        "scientific_reasoning": 200,
+        "unit_conversion": 200,
+        "chemistry": 200
+      },
+      "difficulty": {
+        "easy": 700,
+        "intermediate": 300
+      },
+      "sha256": "6d244b2a788f50938e1219726391d3400838f9ca23bb218f37b4394e08849348"
+    },
+    "validation": {
+      "questions": 100,
+      "templates": 20,
+      "categories": {
+        "chemistry": 20,
+        "physics": 20,
+        "unit_conversion": 20,
+        "scientific_math": 20,
+        "scientific_reasoning": 20
+      },
+      "difficulty": {
+        "easy": 70,
+        "intermediate": 30
+      },
+      "sha256": "44dbcfbb38ee91f12d5839910bef29f9754c46a4be89ee9a8aee7291934c95b8"
+    },
+    "test": {
+      "questions": 100,
+      "templates": 10,
+      "categories": {
+        "scientific_math": 20,
+        "unit_conversion": 20,
+        "physics": 20,
+        "scientific_reasoning": 20,
+        "chemistry": 20
+      },
+      "difficulty": {
+        "intermediate": 80,
+        "hard": 20
+      },
+      "sha256": "da17e024783992dd876c47537d487a37cc8d73a3b5bba4b99d86e7518a205dc1"
+    }
+  },
+  "notes": "Exact question and ID checks; train and validation share templates. Test topic names are separate. Semantic overlap and reference correctness still require review."
+}

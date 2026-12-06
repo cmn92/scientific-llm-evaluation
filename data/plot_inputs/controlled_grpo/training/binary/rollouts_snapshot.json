@@ -1,0 +1,4002 @@
+[
+  {
+    "problem_id": "group_000",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_000",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_000",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_000",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_001",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_001",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_001",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_001",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_002",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_002",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_002",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_002",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_003",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_003",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_003",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_003",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_004",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_004",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_004",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_004",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_005",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_005",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_005",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_005",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_006",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_006",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_006",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_006",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_007",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_007",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_007",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_007",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_008",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_008",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_008",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_008",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_009",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_009",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_009",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_009",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_010",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_010",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_010",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_010",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_011",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_011",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_011",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_011",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_012",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_012",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_012",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_012",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_013",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_013",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_013",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_013",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_014",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_014",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_014",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_014",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_015",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_015",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_015",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_015",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_016",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_016",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_016",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_016",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_017",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_017",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_017",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_017",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_018",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_018",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_018",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_018",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_019",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_019",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_019",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_019",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_020",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_020",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_020",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_020",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_021",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_021",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_021",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_021",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_022",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_022",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_022",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_022",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_023",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_023",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_023",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_023",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_024",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_024",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_024",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_024",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_025",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_025",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_025",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_025",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_026",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_026",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_026",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_026",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_027",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_027",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_027",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_027",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_028",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_028",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_028",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_028",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_029",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_029",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_029",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_029",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_030",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_030",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_030",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_030",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_031",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_031",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_031",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_031",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_032",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_032",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_032",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_032",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_033",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_033",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_033",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_033",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_034",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_034",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_034",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_034",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_035",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_035",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_035",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_035",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_036",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_036",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_036",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_036",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_037",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_037",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_037",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_037",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_038",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_038",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_038",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_038",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_039",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_039",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_039",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_039",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_040",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_040",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_040",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_040",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_041",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_041",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_041",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_041",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_042",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_042",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_042",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_042",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_043",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_043",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_043",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_043",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_044",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_044",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_044",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_044",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_045",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_045",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_045",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_045",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_046",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_046",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_046",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_046",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_047",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_047",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_047",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_047",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_048",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_048",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_048",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_048",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_049",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_049",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_049",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_049",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_050",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_050",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_050",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_050",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_051",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_051",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_051",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_051",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_052",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_052",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_052",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_052",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_053",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_053",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_053",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_053",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_054",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_054",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_054",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_054",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_055",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_055",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_055",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_055",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_056",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_056",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_056",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_056",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_057",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_057",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_057",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_057",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_058",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_058",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_058",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_058",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_059",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_059",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_059",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_059",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_060",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_060",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_060",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_060",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_061",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_061",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_061",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_061",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_062",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_062",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_062",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_062",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_063",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_063",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_063",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_063",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_064",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_064",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_064",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_064",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_065",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_065",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_065",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_065",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_066",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_066",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_066",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_066",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_067",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_067",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_067",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_067",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_068",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_068",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_068",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_068",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_069",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_069",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_069",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_069",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_070",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_070",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_070",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_070",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_071",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_071",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_071",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_071",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_072",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_072",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_072",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_072",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_073",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_073",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_073",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_073",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_074",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_074",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_074",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_074",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_075",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_075",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_075",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_075",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_076",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_076",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_076",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_076",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_077",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_077",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_077",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_077",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_078",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_078",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_078",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_078",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_079",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_079",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_079",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_079",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_080",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_080",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_080",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_080",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_081",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_081",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_081",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_081",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_082",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_082",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_082",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_082",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_083",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_083",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_083",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_083",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_084",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_084",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_084",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_084",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_085",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_085",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_085",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_085",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_086",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_086",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_086",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_086",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_087",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_087",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_087",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_087",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_088",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_088",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_088",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_088",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_089",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_089",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_089",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_089",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_090",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_090",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_090",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_090",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_091",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_091",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_091",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_091",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_092",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_092",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_092",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_092",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_093",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_093",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_093",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_093",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_094",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_094",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_094",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_094",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_095",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_095",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_095",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_095",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_096",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_096",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_096",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_096",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_097",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_097",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_097",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_097",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_098",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_098",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_098",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_098",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_099",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_099",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_099",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_099",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_100",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_100",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_100",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_100",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_101",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_101",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_101",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_101",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_102",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_102",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_102",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_102",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_103",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_103",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_103",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_103",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_104",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_104",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_104",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_104",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_105",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_105",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_105",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_105",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_106",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_106",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_106",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_106",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_107",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_107",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_107",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_107",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_108",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_108",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_108",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_108",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_109",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_109",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_109",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_109",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_110",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_110",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_110",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_110",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_111",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_111",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_111",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_111",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_112",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_112",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_112",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_112",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_113",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_113",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_113",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_113",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_114",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_114",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_114",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_114",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_115",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_115",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_115",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_115",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_116",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_116",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_116",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_116",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_117",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_117",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_117",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_117",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_118",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_118",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_118",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_118",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_119",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_119",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_119",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_119",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_120",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_120",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_120",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_120",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_121",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_121",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_121",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_121",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_122",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_122",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_122",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_122",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_123",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_123",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_123",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_123",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_124",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_124",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_124",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_124",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_125",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_125",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_125",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_125",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_126",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_126",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_126",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_126",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_127",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_127",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_127",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_127",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_128",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_128",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_128",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_128",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_129",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_129",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_129",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_129",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_130",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_130",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_130",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_130",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_131",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_131",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_131",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_131",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_132",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_132",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_132",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_132",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_133",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_133",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_133",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_133",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_134",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_134",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_134",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_134",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_135",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_135",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_135",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_135",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_136",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_136",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_136",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_136",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_137",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_137",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_137",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_137",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_138",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_138",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_138",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_138",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_139",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_139",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_139",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_139",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_140",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_140",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_140",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_140",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_141",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_141",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_141",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_141",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_142",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_142",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_142",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_142",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_143",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_143",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_143",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_143",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_144",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_144",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_144",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_144",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_145",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_145",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_145",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_145",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_146",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_146",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_146",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_146",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_147",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_147",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_147",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_147",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_148",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_148",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_148",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_148",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_149",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_149",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_149",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_149",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_150",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_150",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_150",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_150",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_151",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_151",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_151",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_151",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_152",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_152",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_152",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_152",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_153",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_153",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_153",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_153",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_154",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_154",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_154",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_154",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_155",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_155",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_155",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_155",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_156",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_156",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_156",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_156",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_157",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_157",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_157",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_157",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_158",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_158",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_158",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_158",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_159",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_159",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_159",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_159",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_160",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_160",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_160",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_160",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_161",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_161",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_161",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_161",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_162",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_162",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_162",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_162",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_163",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_163",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_163",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_163",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_164",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_164",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_164",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_164",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_165",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_165",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_165",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_165",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_166",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_166",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_166",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_166",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_167",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_167",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_167",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_167",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_168",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_168",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_168",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_168",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_169",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_169",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_169",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_169",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_170",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_170",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_170",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_170",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_171",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_171",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_171",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_171",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_172",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_172",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_172",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_172",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_173",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_173",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_173",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_173",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_174",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_174",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_174",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_174",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_175",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_175",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_175",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_175",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_176",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_176",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_176",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_176",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_177",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_177",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_177",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_177",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_178",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_178",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_178",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_178",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_179",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_179",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_179",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_179",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_180",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_180",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_180",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_180",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_181",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_181",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_181",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_181",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_182",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_182",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_182",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_182",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_183",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_183",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_183",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_183",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_184",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_184",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_184",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_184",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_185",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_185",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_185",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_185",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_186",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_186",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_186",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_186",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_187",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_187",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_187",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_187",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_188",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_188",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_188",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_188",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_189",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_189",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_189",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_189",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_190",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_190",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_190",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_190",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_191",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_191",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_191",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_191",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_192",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_192",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_192",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_192",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_193",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_193",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_193",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_193",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_194",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_194",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_194",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_194",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_195",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_195",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_195",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_195",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_196",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_196",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_196",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_196",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_197",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_197",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_197",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_197",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_198",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_198",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_198",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_198",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_199",
+    "binary_reward": 0.0,
+    "assigned_reward": 0.0
+  },
+  {
+    "problem_id": "group_199",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_199",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  },
+  {
+    "problem_id": "group_199",
+    "binary_reward": 1.0,
+    "assigned_reward": 1.0
+  }
+]
