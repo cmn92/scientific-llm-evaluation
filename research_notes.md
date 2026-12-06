@@ -1,3 +1,5 @@
+> **Historical log notice (December 6, 2026):** The evaluation-phase entries below preserve their original prospective language. The proposed GRPO phase has since been completed; see the dated addendum at the end for the current results and qualifications.
+
 # Research notes
 
 **Working title:** Beyond Exact Match: Scientific Answer Verification for Large Language Model Evaluation and Reinforcement Learning  
@@ -339,3 +341,64 @@ This log consolidates the conversation's reported run outputs and the supplied v
 8. Report outcomes, including failures or lack of improvement. No claims of improvement until measurements exist.
 
 **Immediate next action:** inspect the repository and prepare the evaluation project for a clean GitHub release, then set up GRPO as a distinct experimental phase.
+
+
+## December 6, 2026 — GRPO completion and controlled-study closeout
+
+This addendum supersedes the earlier prospective status statements without rewriting the historical experimental log. It is based on recorded training and evaluation outputs and the local archive, statistical and frozen-verifier audit outputs reported during the study.
+
+### Exploratory training and reward design
+
+- Gemma 3 1B IT (`google/gemma-3-1b-it`, revision `dcc83ea841ab6100d6b47a070329e1ba4cf78752`) with LoRA rank 8, alpha 16, attention projections q/k/v/o, group size 4, FP16 and no KL penalty (`beta=0`).
+- Separate 1,000-question training pool and 100-question validation set share 20 templates; an original unseen test has 100 items across 10 different topic names. The initial greedy validation accuracy was 39%.
+- Pilot 1: 20 steps at 5e-6, validation 39%. Pilot 2: independent fresh initialization, 100 steps at 2e-5, validation 44%. Pilot 3: continued Pilot 2 for 100 more steps using a fresh optimizer/scheduler and seed 43, validation 47%. The selected exploratory checkpoint scored 13% versus base 14% on the original unseen test; it did not establish generalization.
+- Across 960 diagnostic/pilot completions, strict scientific and magnitude-only rewards agreed on every response; the bare-number verifier was not an equivalent magnitude-only control. Missing units were frequent. These are sample-specific results.
+- Group-size diagnostic: mixed binary rewards in 11/40 groups of four and 6/20 groups of eight. Graded rescoring yielded 20/40 and 14/20 mixed groups, respectively. The initial 80 group-diagnostic responses and 160 group-size raw records were lost in a Colab reset; aggregate notebook outputs survive. The 880 pilot rollouts were recovered.
+- Graded reward preserves strict success at 1 and awards 0.50, 0.25, 0.10 at relaxed thresholds max(original absolute tolerance, 1%, 5%, 10% of absolute reference), in priority order. Malformed completions, incompatible units, and strictly incorrect zero-reference answers receive no partial credit. Extended functional checks passed 35/35.
+
+### Frozen controlled experiment and infrastructure
+
+- Fresh test: 100 questions in 10 new topic families, generation seed 2029; SHA-256 `4c7f5363e5e5333e6ba93f39e7752622bb62a851005d1cb66defbb203104ad2b`. No exact question overlap or training/fresh topic-name overlap was observed; canonical acceptance checks do not independently verify references.
+- Independent binary and graded arms from the same model revision, seed 42, 200 recorded steps, 800 completions each, lr 2e-5, group size 4, temperature 0.7, top-p 0.95, 512-token completion limit, LoRA rank 8/alpha 16, beta 0. Final checkpoints selected by fixed training budget, not test accuracy.
+- Colab quota interrupted the first controlled attempt at step 22 before a checkpoint; it was restarted on Kaggle. Checkpoint interval amended from 50 to 10 steps. Kaggle used one Tesla T4 with PyTorch 2.11.0+cu130, Transformers 5.24.0, TRL 1.19.0, PEFT 0.22.0, Accelerate 1.15.0, Datasets 4.8.5, Pint 0.25.3 and Hugging Face Hub 1.33.0; Python 3.13.16. Private remote checkpoint backups were verified; exact resumed/uninterrupted equivalence was not demonstrated.
+
+| Training metric | Binary | Graded |
+|---|---:|---:|
+| Recorded steps | 200 | 200 |
+| Completions | 800 | 800 |
+| Finite nonzero gradients | 63 | 115 |
+| Zero gradients | 137 | 84 |
+| Nonfinite gradients | 0 | 1 |
+| Mixed groups | 31.5% | 58% |
+| Strictly correct rollouts | 301 | 288 |
+| Format errors | 44 | 44 |
+
+Graded assigned reward counts: 0:176; 0.10:11; 0.25:105; 0.50:220; 1:288. One NaN gradient at step 62 caused the original stability assertion to fail after training. Final adapter and optimizer values were finite. Scaler and scheduler state (last epoch 199) and the unchanged learning rate are consistent with a skipped update; the skipped-update flag was not explicitly logged. The final checkpoint was retained for as-trained evaluation, with a recorded stability deviation before fresh-test results were inspected.
+
+### Final evaluation and statistical sensitivity analysis
+
+| Model | Validation | Fresh test | Validation format errors | Fresh-test format errors |
+|---|---:|---:|---:|---:|
+| Base | 39/100 | 17/100 | 3 | 4 |
+| Binary | 41/100 | 16/100 | 5 | 8 |
+| Graded | 51/100 | 19/100 | 5 | 6 |
+
+| Split and comparison | Change (pp) | Question-level exact McNemar p | Template-level sign-flip p |
+|---|---:|---:|---:|
+| Validation base to binary | +2 | 0.774414 | 0.765625 |
+| Validation base to graded | +12 | 0.007538 | 0.062500 |
+| Validation binary to graded | +10 | 0.012939 | 0.074219 |
+| Fresh base to binary | -1 | 1.000000 | 1.000000 |
+| Fresh base to graded | +2 | 0.625000 | 0.500000 |
+| Fresh binary to graded (primary) | +3 | 0.375000 | 0.500000 |
+
+The sign-flip sensitivity test treats whole topic/template differences as units, requiring independent sign-exchangeability under its null. Neither validation graded comparison retains nominal 5% significance under that sensitivity analysis. The primary fresh-test result remains inconclusive; no claim of equivalence or established transfer is warranted. A single training seed and template dependence limit inference.
+
+### Reproducibility and repository closeout
+
+- Final evidence ZIP: 37 verified files, 1,600 controlled training records and 600 evaluation records. All three frozen dataset fingerprints matched; no exact question overlap across these splits.
+- Recomputed all 2,200 strict/assigned rewards, correctness and format labels with zero mismatches using the frozen scoring code. All 1,200 canonical GRPO dataset answers were accepted, but reference validity remains separately unaudited. Both arms matched all 800 training question positions: 200 unique prompts, four completions per prompt.
+- Generated five figures with `plot_controlled_grpo.py`; `export_grpo_plot_data.py` derives numerical inputs from the private evidence archive. The included numerical plot inputs support CPU-only figure reproduction. Raw model outputs and full checkpoints are intended to remain private; public release requires redistribution and historical Git review.
+- Revised preprint version 3 includes formal equations, pseudocode, related work and the original study's results. The project is independent, not peer reviewed, and does not imply Cornell institutional endorsement. Confirm affiliation conventions before public release.
+
+No further training is required for this version. Future work should use a separately specified replication with multiple training seeds, independently audited scientific references, stricter unit-reporting tests and new untouched problem families. Do not tune on the fresh test used here.

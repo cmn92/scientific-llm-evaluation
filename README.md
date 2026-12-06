@@ -1,130 +1,116 @@
-# Scientific LLM Evaluation and Reward Integrity
+# Scientific LLM Evaluation and Reward Engineering
 
-**Beyond Exact Match: Scientific Answer Verification and Reward Integrity for Large Language Models**
+**Beyond Exact Match: Scientific Reward Verification, Reward Sparsity and Generalization in Large Language Models**
 
-A research framework for evaluating numerical scientific answers, measuring verifier reliability, and stress-testing verifiable rewards before reinforcement learning. The evaluation phase compares four language models on two synthetic scientific datasets, with 1,600 formal responses, a 100-response LLM-assisted audit, and deterministic adversarial tests.
+Christine Nyaga · PhD Candidate, Cornell University · Independent research project
 
-## Research questions
+[Read the research preprint (PDF)](research_report.pdf) | [LaTeX source](paper/) | [Research log](research_notes.md)
 
-1. How much does unit-aware verification improve recognition of equivalent scientific answers compared with exact and numeric-only matching?
-2. How does model performance change on unseen scientific problem structures?
-3. Can a completion bypass the answer-format contract, and can a stricter reward policy mitigate the observed failure?
+This project investigates scientific final-answer verification, reward integrity and reinforcement learning with verifiable rewards (RLVR). It develops a unit-aware evaluator, stress-tests its completion contract, and compares binary and graded rewards in matched Group Relative Policy Optimization (GRPO) experiments with Gemma 3 1B IT.
 
-## Method
+**Main finding:** graded rewards increased finite nonzero gradient steps from 31.5% to 57.5% and familiar-template accuracy from 41% to 51%, but the primary unseen-template comparison (16% vs. 19%) did not establish a generalization benefit.
 
-The development and held-out datasets each contain 100 questions across physics, chemistry, unit conversion, scientific mathematics, and scientific reasoning. Each uses 20 problem templates with five variants per template. The development benchmark contains three runs per model; the held-out benchmark contains one run per model using a frozen evaluation implementation.
+![Controlled evaluation results](figures/controlled_grpo/figure_01_final_accuracy.png)
 
-| Method | Description |
-|---|---|
-| V1 Exact | String equality after trimming whitespace |
-| V2 Numeric | Finite numerical or fractional parsing with absolute tolerance |
-| V3.1 Scientific | Notation normalization, dimensional conversion using Pint, and numerical tolerance |
-| Reward V2 | Strict raw-completion tag guard followed by the frozen scientific evaluator |
+## Research contributions
 
-The answer contract requires one `FINAL_ANSWER:` marker on the final line. Missing units are interpreted as the requested unit under the current scientific verification policy. The reward measures final-answer correctness, not the validity of an entire derivation.
+- Deterministic numerical and dimensional answer verification using Pint, including tolerance-based comparison and explicit completion-boundary checks.
+- 1,600 formal benchmark responses from four recorded model configurations, with a 100-response LLM-assisted reliability audit.
+- Discovery of a synthetic closing-thinking-tag format bypass and a strict reward guard passing 2,000 targeted regression cases.
+- Exploratory GRPO, magnitude-only reward and group-size diagnostics, followed by a matched binary-versus-graded reward study.
+- 1,600 controlled training completions and 600 greedy evaluation responses, with all 2,200 scores reproduced from the frozen verifier and identical training-question sequences confirmed.
+- Recoverable, remotely backed-up training checkpoints and portable figure-generation inputs.
 
-## Main results
+## Results
 
-### Scientific benchmark
+### Scientific verification and reward integrity
 
-| Model (as recorded) | Development V3 (original) | Development V3.1 (rescored) | Held-out V3.1 | Held-out format errors |
-|---|---:|---:|---:|---:|
-| Gemma 3 1B | 40.33% | 40.33% | 19% | 35/100 |
-| DeepSeek V4.1 Flash | 98% | 100% | 100% | 0/100 |
-| Gemini 3.8 Flash | 99% | 100% | 100% | 0/100 |
-| Claude Opus 5.5 | 99% | 100% | 100% | 0/100 |
+The development and held-out evaluation datasets each contain 100 synthetic questions spanning 20 templates and five scientific domains. Development results are means of three runs; held-out results are one run per model. The historical benchmark is distinct from the later GRPO evaluation.
 
-Development values are means over three runs. Held-out values are from a single run. Versioned rescoring corrected written-out Fahrenheit aliases and an ambiguous rounding reference without regenerating responses. The advanced models still exhibit a ceiling effect. Gemma's 35 held-out format failures include 15 token-limit terminations and 20 normal terminations.
+| Recorded model | Development V3 | Development V3.1 | Held-out V3.1 |
+|---|---:|---:|---:|
+| Gemma 3 1B (Ollama) | 40.33% | 40.33% | 19% |
+| DeepSeek V4.1 Flash | 98% | 100% | 100% |
+| Gemini 3.8 Flash | 99% | 100% | 100% |
+| Claude Opus 5.5 | 99% | 100% | 100% |
 
-![Corrected development benchmark accuracy](figures/rescored/model_accuracy.png)
+V3.1 corrected written-out temperature aliases and a rounding-reference boundary without regenerating outputs. The hosted models saturate the benchmark; their recorded identifiers are not independently authenticated vendor revisions.
 
-### Verifier reliability
-
-A partially blinded, model-balanced sample of 100 development responses was annotated with LLM-assisted scientific calculations (88 correct and 12 incorrect). The results below measure agreement with those annotations, not independent human ground truth.
-
-| Method | Precision | Recall | F1 | Agreement |
-|---|---:|---:|---:|---:|
-| V1 Exact | 100% | 17.05% | 29.13% | 27% |
-| V2 Numeric | 100% | 25% | 40% | 34% |
-| V3.1 Scientific | 100% | 100% | 100% | 100% |
-
-![Comparison of development verification methods](figures/rescored/verifier_comparison.png)
-
-### Adversarial reward integrity
-
-The frozen extractor accepted a synthetic response containing multiple final-answer declarations separated by a model-generated closing thinking tag (`</think>`). This bypassed the intended single-answer restriction. A separate strict reward policy rejects raw thinking-tag patterns before scientific verification.
-
-| Suite | Frozen evaluator | Strict Reward V2 |
+| Scoring method | Recall | Agreement with audit annotations |
 |---|---:|---:|
-| Original 1,400 synthetic cases | 1,300/1,400 | 1,400/1,400 |
-| Additional 600 cases | Not evaluated | 600/600 |
+| Exact match | 17.05% | 27% |
+| Bare-number match | 25% | 34% |
+| Scientific verifier | 100% | 100% |
 
-The strict policy produced zero unexpected accepts or rejects across the 2,000 tested cases. These are targeted regression tests, not a guarantee against all reward hacking. Actual exploitation by a trained policy has not been demonstrated.
+The partially blinded audit contained 88 correct and 12 incorrect reference labels, generated with LLM assistance rather than independent human adjudication. A correct final answer does not certify the derivation. The strict guard corrected 100 unexpected accepts in the original 1,400-case adversarial suite and passed a further 600 cases. These results establish targeted regression behavior, not universal reward security.
+
+### Controlled GRPO
+
+| Metric | Base | Binary | Graded |
+|---|---:|---:|---:|
+| Validation accuracy (100 items) | 39% | 41% | 51% |
+| Fresh-test accuracy (100 items) | 17% | 16% | 19% |
+| Validation format errors | 3 | 5 | 5 |
+| Fresh-test format errors | 4 | 8 | 6 |
+| Training completions | N/A | 800 | 800 |
+| Recorded training steps | N/A | 200 | 200 |
+| Finite nonzero gradient steps | N/A | 63 | 115 |
+| Mixed reward groups | N/A | 31.5% | 58% |
+| Nonfinite gradient events | N/A | 0 | 1 |
+
+Both arms used the same initial model revision, training seed, 200 distinct questions in identical order, four completions per question, LoRA rank 8, learning rate 2e-5 and strict evaluation policy. The training pool contained 1,000 items; only 200 were sampled in each controlled run. The graded reward awarded 0.50, 0.25 or 0.10 for numerically close, scientifically valid answers outside strict tolerance, using 1%, 5% and 10% relative-error thresholds with the original tolerance as a floor. Zero-reference answers receive no partial credit.
+
+![Gradient availability](figures/controlled_grpo/figure_02_gradient_availability.png)
+
+![Training dynamics](figures/controlled_grpo/figure_04_training_dynamics.png)
+
+The primary comparison was graded versus binary on the fresh test: +3 percentage points, exact question-level McNemar p = 0.375 and template-level sign-flip p = 0.500. On validation the corresponding difference was +10 points (p = 0.012939 and 0.074219, respectively). The question-level nominal significance does not survive the template-level sensitivity analysis. These tests are exploratory and do not establish a reproducible training effect across seeds. One graded step had a NaN gradient; final weights and optimizer values were finite, and the scheduler state is consistent with a skipped update. The original stability criterion failed and this deviation is reported, not hidden.
 
 ## Repository guide
 
 | Path | Purpose |
 |---|---|
-| `data/`, `generate_dataset.py`, `generate_heldout_dataset.py` | Synthetic datasets and generators |
-| `verifier.py`, `answer_extractor.py` | Scientific scoring and completion extraction |
-| `inference.py`, `api_inference.py`, `benchmark.py` | Local and hosted inference, resumable evaluation |
-| `rescore_results.py` | Versioned rescoring of development responses |
-| `compare_models.py`, `plot_results.py`, `analyze_heldout.py` | Benchmark analysis and figures |
-| `audit_responses.py`, `evaluate_audit.py` | Sample construction and audit metrics |
-| `frozen/heldout_v1/` | Frozen evaluation implementation and dataset |
-| `stress_test_heldout.py`, `reward_v2.py` | Adversarial regression tests and strict reward policy |
-| `tests/`, `test_verifier_corrections.py` | Functional and regression tests |
-| `results/`, `figures/` | Recorded experimental outputs and visualizations |
-| [research_notes.md](research_notes.md) | Detailed experiment log, methods and limitations |
+| `verifier.py`, `answer_extractor.py`, `reward_v2.py` | Scientific scoring, extraction and strict reward guard |
+| `benchmark.py`, `inference.py`, `api_inference.py` | Local and hosted inference |
+| `generate_dataset.py`, `generate_heldout_dataset.py`, `generate_grpo_dataset.py` | Deterministic synthetic dataset generation |
+| `frozen/heldout_v1/` | Historical frozen evaluation implementation |
+| `grpo_reproduction/` | Exact archived training/evaluation implementation and frozen protocol |
+| `data/plot_inputs/controlled_grpo/` | Numerical figure inputs, including statistical summaries and anonymous reward sequences |
+| `plot_controlled_grpo.py` | Recreate all five controlled-study figures |
+| `export_grpo_plot_data.py` | Export plot inputs from the private evidence archive |
+| `figures/controlled_grpo/` | PNG and vector PDF figures |
+| `paper/` | Editable LaTeX preprint and compilation instructions |
+| `research_notes.md` | Chronological experimental provenance |
 
-## Setup
+## Reproduce the figures without a GPU
 
-Recorded environment: macOS, Python 3.11.15. Direct dependency versions are pinned in `requirements.txt`; this is not a full transitive dependency lockfile.
+From the repository root, with Python 3.11 available:
 
 ```bash
 conda create -n llm-eval python=3.11
 conda activate llm-eval
 python -m pip install -r requirements.txt
+python plot_controlled_grpo.py
 ```
 
-Offline analysis and regression tests do not need API credentials or a running Ollama model. For hosted inference, copy `.env.example` to `.env` and set your own OpenRouter API key. For local inference, install and run Ollama separately and make `gemma3:1b` available. Never commit `.env` or credentials.
+The controlled-study plotting script consumes the included numerical inputs and writes five PNG/PDF pairs. It requires no API credentials, model weights, GPU, or private checkpoints. It reproduces the plotted numerical results, not necessarily byte-identical PDF metadata across environments. The private evidence exporter is optional and requires the original archive; it is not needed to reproduce the plots.
 
-## Reproduce analysis from recorded outputs
+## Historical evaluation and GRPO reproduction
 
-Run from the repository root. These commands do not regenerate model responses or call hosted APIs. They may overwrite derived summaries and plots; preserve historical artifacts before changing the implementation.
+For the original verifier regression checks, use the frozen implementation and the scripts documented in the research log. Original benchmark-analysis scripts require recorded response files under `results/`; these are not bundled in the new portable plotting inputs.
 
-```bash
-python compare_models.py
-python plot_results.py
-python compare_models.py --rescored
-python plot_results.py --rescored
-python evaluate_audit.py
-python analyze_heldout.py
-shasum -a 256 -c frozen/heldout_v1/checksums.txt
-python stress_test_heldout.py
-python reward_v2.py
-```
+The GRPO archive preserves the executed source rather than pretending that a local CPU run reproduces training. The original scripts expect a `Scientific_GRPO_Research` directory under their Colab or Kaggle runtime paths. See [GRPO reproduction notes](grpo_reproduction/README.md) for the runtime layout, dependencies, secrets and checkpoint requirements. No training is necessary to regenerate the figures.
 
-For a fresh, optional local held-out run, use a new output directory to avoid overwriting recorded experiments:
+## Limitations and data availability
 
-```bash
-python benchmark.py --backend ollama --model gemma3:1b \
-  --seed 42 --run-id 1 --max-tokens 512 \
-  --dataset data/scientific_heldout.json \
-  --output-dir results/reproduction/heldout
-```
+- Synthetic variants are correlated; one training seed per arm limits generalization of the experimental comparison. The fresh split has 10 unseen topic names, not proof of complete conceptual independence.
+- Automated score reproducibility is not independent reference correctness or human validation. Missing units are interpreted as requested units under the declared policy.
+- One nonfinite graded gradient, checkpoint interruptions and unverified bit-for-bit resume equivalence qualify the matched design.
+- Graded numerical proximity is an outcome reward, not process supervision. Higher gradient availability alone does not establish improved reasoning.
+- Raw model completions, full model checkpoints and credentials are not part of the intended release. Redistribution permissions and historical Git contents should be reviewed before making the repository public.
 
-Hosted runs require credentials and incur costs. Recorded provider identifiers and requested seeds do not guarantee that future runs will use identical model revisions or produce identical outputs.
+## Author and citation
 
-## Limitations
+Christine Nyaga. *Beyond Exact Match: Scientific Reward Verification, Reward Sparsity and Generalization in Large Language Models*. Independent research preprint, December 2026. Not peer reviewed.
 
-- Synthetic question variants share templates, and repeated runs reuse questions; responses should not be treated as independent observations.
-- The reference audit is LLM-assisted and includes only 12 incorrect responses; independent human validation remains outstanding.
-- The held-out model outputs have not been independently audited, and three models saturate both benchmarks.
-- Correct final answers can hide flawed intermediate reasoning. Missing-unit acceptance is a deliberate policy choice.
-- Token budgets, backend settings, model sizes and infrastructure differ; reported wall-clock times are not controlled measures of computational efficiency.
-- Strict Reward V2 is validated only against the tested patterns. New attacks and out-of-distribution failures remain possible.
-
-## Next phase
-
-GRPO training with a small trainable model, distinct training and validation datasets, a new untouched final test set, and matched pre/post-training evaluation. No training improvement is claimed yet. The evaluation benchmark and stress tests are complete as a standalone experimental phase.
+The research is an independent project; the findings and conclusions do not represent an official position of Cornell University. No university endorsement is implied.
