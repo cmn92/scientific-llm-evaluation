@@ -55,3 +55,7 @@ available_models.json
 /paper/*.synctex.gz
 /paper/preprint.pdf
 
+
+# Private raw audit responses
+manual_audit.csv
+manual_audit_annotated.csv
